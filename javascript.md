@@ -1,5 +1,5 @@
 # 목차
-## [callback 지옥을 탈출하기 위한 promise](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/javascript#callback-%EC%A7%80%EC%98%A5%EC%9D%84-%ED%83%88%EC%B6%9C%ED%95%98%EA%B8%B0-%EC%9C%84%ED%95%9C-promise)
+- [callback 지옥을 탈출하기 위한 promise](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/javascript#callback-%EC%A7%80%EC%98%A5%EC%9D%84-%ED%83%88%EC%B6%9C%ED%95%98%EA%B8%B0-%EC%9C%84%ED%95%9C-promise)
 #
 # callback 지옥을 탈출하기 위한 promise
 callback을 매개변수로 받는 외부API 중 setTimeout()이라는 함수는 비동기 함수이다.  
