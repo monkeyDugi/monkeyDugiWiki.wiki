@@ -102,4 +102,9 @@ delayP(1).then((result) => {
 - console.log찍고
 - 다시 delayP함수를 호출하는 방식인 것 이다.
 
-### [참고](https://github.com/monkeyDugi/programming_concept_links#callback)
+# 참고
+- [call stack 개념](https://new93helloworld.tistory.com/358)
+- [call stack 동작 방식](https://new93helloworld.tistory.com/361)
+- [seTimer 개념](https://www.youtube.com/watch?v=iNH4UQxZexs&list=PLuBMRNcyzsWxcnDdAmJWyWYXuExyP9aS1&index=4)
+- [callback과 동기, 비동기](https://www.youtube.com/watch?v=j0Viy3v97gY&list=PLuBMRNcyzsWxcnDdAmJWyWYXuExyP9aS1&index=3)
+- [영상 : callback 지옥과 promise](https://www.youtube.com/watch?v=CA5EDD4Hjz4&list=PLuBMRNcyzsWxcnDdAmJWyWYXuExyP9aS1)
