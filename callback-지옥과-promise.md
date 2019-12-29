@@ -84,6 +84,7 @@ function delayP (sec) {
   })
 }
 
+// then사용
 delayP(1).then((result) => {
   console.log(1, result)
   return delayP(1)
@@ -93,6 +94,17 @@ delayP(1).then((result) => {
 }).then((result) => {
   console.log(3, result)
 })
+
+// async/await 사용
+async function delayAsync () {
+  const a = await delayP(1)
+  console.log(1, a)
+  const b = await delayP(1)
+  console.log(2, b)
+  const c = await delayP(1)
+  console.log(3, c)
+}
+delayAsync();
 ```
 - resolve : 동작 완료되었 을 때 실행된다.
 - reject  : 동작 실패 하였을 때  
