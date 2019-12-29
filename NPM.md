@@ -4,6 +4,7 @@
 # 명령어
 - 모듈 설치<br/>
 ``npm install <모듈명>``
+
 - 모듈 제거<br/>
 ``npm uninstall <모듈명>``
 - js 파일  실행<br/>
@@ -17,7 +18,11 @@
 - package.json에 script에 추가된 스크립트를 실행함<br/>
 ``npm run(생략가능) <스크립트명>``
 - js표준규약
-  1. 프로젝트에만 설치 : npm install standard --save-dev
-  2. 전역에 설치 : npm install stadard --global
-  3. 검출 : standard
-  4. 자동 변경 : standard --fix
+  1. 프로젝트에만 설치<br/>
+``npm install standard --save-dev``
+  2. 전역에 설치<br/>
+``npm install stadard --global``
+  3. 검출<br/>
+``standard``
+  4. 자동 변경<br/>
+``standard --fix``
