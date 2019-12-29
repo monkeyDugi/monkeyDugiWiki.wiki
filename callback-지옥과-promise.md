@@ -109,6 +109,8 @@ delayAsync();
 - resolve : 동작 완료되었 을 때 실행된다.
 - reject  : 동작 실패 하였을 때  
 - then : resolve가 callback 함수를 실행한다.  
+- await : promise완료를 기다린다
+- async : 비동기 표현(필수로 써야 await 사용 가능)
 
 - 위와 같은 내용을 보면 알겠지만, 결국 동작이 완료된 후 callback 함수를 실행하고
 - console.log찍고
