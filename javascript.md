@@ -1,5 +1,9 @@
 # 목차
-- [callback 지옥을 탈출하기 위한 promise](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/javascript#callback-%EC%A7%80%EC%98%A5%EC%9D%84-%ED%83%88%EC%B6%9C%ED%95%98%EA%B8%B0-%EC%9C%84%ED%95%9C-promise)
+- [callback 지옥을 탈출하기 위한 promise](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/javascript#callback-%EC%A7%80%EC%98%A5%EC%9D%84-%ED%83%88%EC%B6%9C%ED%95%98%EA%B8%B0-%EC%9C%84%ED%95%9C-promise)  
+  - [sec초 마다 현재 시간을 리턴 해주는 함수를 만든다](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/javascript#sec%EC%B4%88-%EB%A7%88%EB%8B%A4-%ED%98%84%EC%9E%AC-%EC%8B%9C%EA%B0%84%EC%9D%84-%EB%A6%AC%ED%84%B4-%ED%95%B4%EC%A3%BC%EB%8A%94-%ED%95%A8%EC%88%98%EB%A5%BC-%EB%A7%8C%EB%93%A0%EB%8B%A4)  
+  - [1초 마다 현재 시간을 출력하는 callback 함수를 만들어 보자](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/javascript/_edit#1%EC%B4%88-%EB%A7%88%EB%8B%A4-%ED%98%84%EC%9E%AC-%EC%8B%9C%EA%B0%84%EC%9D%84-%EC%B6%9C%EB%A0%A5%ED%95%98%EB%8A%94-callback-%ED%95%A8%EC%88%98%EB%A5%BC-%EB%A7%8C%EB%93%A4%EC%96%B4-%EB%B3%B4%EC%9E%90)  
+  - [그렇다면 어떻게 해야 1초 마다 callback을 할 수 있을까?](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/javascript/_edit#%EA%B7%B8%EB%A0%87%EB%8B%A4%EB%A9%B4-%EC%96%B4%EB%96%BB%EA%B2%8C-%ED%95%B4%EC%95%BC-1%EC%B4%88-%EB%A7%88%EB%8B%A4-callback%EC%9D%84-%ED%95%A0-%EC%88%98-%EC%9E%88%EC%9D%84%EA%B9%8C)  
+  - [promise를 사용하여 가독성이 좋은 코드를 만들어 보자.](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/javascript/_edit#promise%EB%A5%BC-%EC%82%AC%EC%9A%A9%ED%95%98%EC%97%AC-%EA%B0%80%EB%8F%85%EC%84%B1%EC%9D%B4-%EC%A2%8B%EC%9D%80-%EC%BD%94%EB%93%9C%EB%A5%BC-%EB%A7%8C%EB%93%A4%EC%96%B4-%EB%B3%B4%EC%9E%90)
 #
 # callback 지옥을 탈출하기 위한 promise
 callback을 매개변수로 받는 외부API 중 setTimeout()이라는 함수는 비동기 함수이다.  
