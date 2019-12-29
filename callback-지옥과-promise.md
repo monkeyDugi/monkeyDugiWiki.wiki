@@ -101,3 +101,5 @@ delayP(1).then((result) => {
 - 위와 같은 내용을 보면 알겠지만, 결국 동작이 완료된 후 callback 함수를 실행하고
 - console.log찍고
 - 다시 delayP함수를 호출하는 방식인 것 이다.
+
+### [참고](https://github.com/monkeyDugi/programming_concept_links#callback)
