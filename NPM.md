@@ -2,15 +2,22 @@
 - [명령어](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/NPM#%EB%AA%85%EB%A0%B9%EC%96%B4)
 #
 # 명령어
-- 모듈 설치 : **npm install <모듈명>**
-- 모듈 제거 : **npm uninstall <모듈명>**
-- js 파일  실행 : **node <파일명>**
-- 전역 모듈 경로 확인 : **npm root -g**
-- 프로젝트 생성(maven과 같은 관리도구), package.json생김 : **npm init**
-- package.json에 디펜던시 추가 : **npm install <모듈명> --save**
-- package.json에 script에 추가된 스크립트를 실행함 : **npm run(생략가능) <스크립트명>**
+- 모듈 설치<br/>
+``npm install <모듈명>``
+- 모듈 제거<br/>
+``npm uninstall <모듈명>``
+- js 파일  실행<br/>
+``node <파일명>``
+- 전역 모듈 경로 확인<br/>
+``npm root -g``
+- 프로젝트 생성(maven과 같은 관리도구), package.json생김<br/>
+``npm init``
+- package.json에 디펜던시 추가<br/>
+``npm install <모듈명> --save``
+- package.json에 script에 추가된 스크립트를 실행함<br/>
+``npm run(생략가능) <스크립트명>``
 - js표준규약
-  1. 프로젝트에만 설치 : **npm install standard --save-dev**
-  2. 전역에 설치 : **npm install stadard --global**
-  3. 검출 : **standard**
-  4. 자동 변경 : **standard --fix**
+  1. 프로젝트에만 설치 : npm install standard --save-dev
+  2. 전역에 설치 : npm install stadard --global
+  3. 검출 : standard
+  4. 자동 변경 : standard --fix
