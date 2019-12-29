@@ -54,16 +54,19 @@ delay(1, (result) => {
   console.log(1, result)
 
   delay(1, (result) => {
-    console.log(2, result)
+    //console.log(2, result)  그나마 알아보기 쉬운 코드
 
     delay(1, (result) => {
       console.log(3, result)
     })
+   console.log(2, result) // 훨씬 알아보기 어려운 코드
   })
 })
 ```
 위와 같이 callback 안에 callback 안에 callback을 하면 해결이 된다. callback 완료 후 다음 delay함수를 호출하기 때문이다.  
 하지만 로직이 복잡해 질수록 가독성이 떨어지게 된다.  
+주석으로 표시한 **훨씬 알아보기 어려운 코드**처럼 작성하여도 동일한 동작을 하기 때문에 더욱 더 가독성이 떨어지는 상황도
+발생할 수 있다.
 그래서 promise가 등장한다.  
 <br/>
 ### promise를 사용하여 가독성이 좋은 코드를 만들어 보자.
