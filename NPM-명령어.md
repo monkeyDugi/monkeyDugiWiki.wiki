@@ -36,3 +36,19 @@
 ``babel <파일명> --presets=es2015``  
 - babel 실행 후 파일로 저장하기<br/>
 ``babel <파일명> --presets=es2015 -o <파일명.out.js>``
+- 저장 시 마다 자동으로 변환해주는 기능<br/>
+``babel <파일명> -w -o <파일명.out.js>``
+- babel 전용 설정파일 만들어서 편하게 사용하기
+1.
+```
+$ npm install --save-dev babel-cli
+$ npm install --save-dev babel-preset-es2015
+```
+2. .babelrc라는 파일을 만들어 아래 내용 작성
+```
+{ "presets": ["es2015"] }
+```
+3. dest라는 디렉토리를 만들고 src폴더의 파일을 일괄처리
+```
+babel src -d dest
+```
