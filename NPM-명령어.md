@@ -34,5 +34,5 @@
 ## babel
 - babel 실행<br/>
 ``babel <파일명> --presets=es2015``  
-- babel 실행 후 파일로 저장하기
-``babel <파일명>`` --presets=es2015 -o <파일명.out.js>
+- babel 실행 후 파일로 저장하기<br/>
+``babel <파일명> --presets=es2015 -o <파일명.out.js>``
