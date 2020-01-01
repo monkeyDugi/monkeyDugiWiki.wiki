@@ -25,7 +25,7 @@
   4. 자동 변경<br/>
 ``standard --fix``
 - 바벨 설치
-``npm install -- babel-cli babel-preset-es2015``
+``npm install babel-cli babel-preset-es2015 --save``
 
 ## node
 ``node <파일명>``
