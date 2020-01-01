@@ -32,5 +32,5 @@
 ``node <파일명>``
 
 ## babel
-- babel 실행<br/>  
+- babel 실행<br/>
 ``babel <파일명> --presets=es2015``
