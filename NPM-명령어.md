@@ -24,13 +24,13 @@
 ``standard``
   4. 자동 변경<br/>
 ``standard --fix``
-- 바벨 설치
+- 바벨 설치<br/>
 ``npm install babel-cli babel-preset-es2015 --save``
 
 ## node
-``node <파일명>``
 - 전역 모듈 경로 확인<br/>
+``node <파일명>``
 
 ## babel
-- babel 실행
+- babel 실행<br/>  
 ``babel <파일명> --presets=es2015``
