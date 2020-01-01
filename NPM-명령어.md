@@ -1,7 +1,7 @@
 # 목차
-- [npm](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/NPM-%EB%AA%85%EB%A0%B9%EC%96%B4/_edit#npm)
-- [node](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/NPM-%EB%AA%85%EB%A0%B9%EC%96%B4/_edit#node)
-- [babel](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/NPM-%EB%AA%85%EB%A0%B9%EC%96%B4/_edit#babel)
+- [npm](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/NPM-%EB%AA%85%EB%A0%B9%EC%96%B4#npm)
+- [node](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/NPM-%EB%AA%85%EB%A0%B9%EC%96%B4#node)
+- [babel](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/NPM-%EB%AA%85%EB%A0%B9%EC%96%B4#babel)
 ## npm
 - 모듈 설치<br/>
 ``npm install <모듈명>``
