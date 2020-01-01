@@ -7,7 +7,7 @@
 ``npm install <모듈명>``  
 - 모듈 제거<br/>
 ``npm uninstall <모듈명>``  
-- js 파일  실행<br/>
+- 전역 모듈 경로 확인<br/>
 ``npm root -g``  
 - 프로젝트 생성(maven과 같은 관리도구), package.json생김<br/>
 ``npm init``  
@@ -28,7 +28,7 @@
 ``npm install babel-cli babel-preset-es2015 --save``
 
 ## node
-- 전역 모듈 경로 확인<br/>
+- js 파일  실행<br/>
 ``node <파일명>``
 
 ## babel
