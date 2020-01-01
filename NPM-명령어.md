@@ -1,11 +1,13 @@
+# 목차
+- [npm](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/NPM-%EB%AA%85%EB%A0%B9%EC%96%B4/_edit#npm)
+- [node](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/NPM-%EB%AA%85%EB%A0%B9%EC%96%B4/_edit#node)
+- [babel](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/NPM-%EB%AA%85%EB%A0%B9%EC%96%B4/_edit#babel)
+## npm
 - 모듈 설치<br/>
 ``npm install <모듈명>``
-
 - 모듈 제거<br/>
 ``npm uninstall <모듈명>``
 - js 파일  실행<br/>
-``node <파일명>``
-- 전역 모듈 경로 확인<br/>
 ``npm root -g``
 - 프로젝트 생성(maven과 같은 관리도구), package.json생김<br/>
 ``npm init``
@@ -22,3 +24,13 @@
 ``standard``
   4. 자동 변경<br/>
 ``standard --fix``
+- 바벨 설치
+``npm install -- babel-cli babel-preset-es2015``
+
+## node
+``node <파일명>``
+- 전역 모듈 경로 확인<br/>
+
+## babel
+- babel 실행
+``babel <파일명> --presets=es2015``
