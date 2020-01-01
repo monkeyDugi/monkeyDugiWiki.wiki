@@ -50,5 +50,5 @@ $ npm install --save-dev babel-preset-es2015
 ```
 3. dest라는 디렉토리를 만들고 src폴더의 파일을 일괄처리
 ```
-babel src -d dest
+$ babel src -d dest
 ```
