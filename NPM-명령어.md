@@ -71,3 +71,7 @@ $ babel src -d dest
 ``npm run build``
 - 서버 실행(s => build 디렉토리를 서버의 root 디렉토리로 사용하고 싶을 때)<br/>
 ``serve -s build``
+
+## webpack
+- import한 파일을 웹팩을 사용하여 하나로 합쳐 babel처럼 사용한다.
+``webpack <파일명>``
