@@ -67,7 +67,7 @@ $ babel src -d dest
 ``create-react-app <디렉토리명>``
 - 기본 리액트 서버 실행<br/>
 ``npm start``
-- 빌드<br/>
+- 빌드(웹에 공개할 전용파일 생성)<br/>
 ``npm run build``
 - 서버 실행(s => build 디렉토리를 서버의 root 디렉토리로 사용하고 싶을 때)<br/>
 ``serve -s build``
