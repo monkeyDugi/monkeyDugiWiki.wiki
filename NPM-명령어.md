@@ -26,6 +26,10 @@
 ``standard --fix``  
 - 바벨 설치<br/>
 ``npm install babel-cli babel-preset-es2015 --save``
+- 리액트 환경 구축(기본적인 환경을 다 설치해줄 수 있는 자동 빌드 도구<br/>
+``npm install -g create-react-app``
+- 웹 서버 설치
+``npm install -g serve``
 
 ## node
 - js 파일  실행<br/>
@@ -52,3 +56,13 @@ $ npm install --save-dev babel-preset-es2015
 ```
 $ babel src -d dest
 ```
+
+## create-react-app
+- 리액트 프로젝트 생성(자동으로 필요한 모듈들 다 설치됨)
+``create-react-app <디렉토리명>``
+- 기본 리액트 서버 실행
+``npm start``
+- 빌드
+``npm run build``
+- 서버 실행(s => build 디렉토리를 서버의 root 디렉토리로 사용하고 싶을 때)
+``serve -s build``
