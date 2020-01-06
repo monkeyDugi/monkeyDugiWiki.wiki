@@ -1,8 +1,13 @@
 # 목차
-[참고](https://firebase.google.com/docs/cli?hl=ko#install-cli-windows)
-- [firebase 적용하기]()
+- ### [참고](https://firebase.google.com/docs/cli?hl=ko#install-cli-windows)
+- ### [firebase 적용하기]()
+  - [firebase 설치 및 웹 서버 구축]()
+  - [firebase 데이터 베이스 구축]()
+
+#
 
 # firebase 적용하기
+### firebase 설치 및 웹 서버 구축
 - 1. [회원가입](https://firebase.google.com/) 후 프로젝트를 생성한다.
 ,이런 모습으로 생성이 된다.
 <div>
@@ -50,5 +55,10 @@ $ firebase init => firebase 프로젝트 초기화
 ```
 $ firebase serve
 ```
+
+<br/>
+
+### firebase 데이터 베이스 구축
+- firebase의 데이터 베이스느는 관계형 데이터 베이스가 아니라 JSON으로 관리가 된다.
 
 
