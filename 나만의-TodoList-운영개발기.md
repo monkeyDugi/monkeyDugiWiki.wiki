@@ -44,7 +44,7 @@ $ firebase init => firebase 프로젝트 초기화
 
 <br/>
 
-- firebase룰을 설정하기 위한 파일을 만들꺼냐고 물어본다. 일단 만들어보자. (나중에 콘솔 웹에서 설정디 된다고한다)
+- firebase룰을 설정하기 위한 파일을 만들꺼냐고 물어본다. 일단 만들어보자.(나중에 콘솔 웹에서 설정디 된다고한다)
 ![4](https://user-images.githubusercontent.com/53487385/71825201-a954c780-30de-11ea-85a7-4d34a82f8a8d.PNG)
 
 <br/>
