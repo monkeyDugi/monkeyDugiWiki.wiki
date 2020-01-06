@@ -1,5 +1,8 @@
 # 목차
-- ### [참고](https://firebase.google.com/docs/cli?hl=ko#install-cli-windows)
+- ### 참고
+  - [공식문서](https://firebase.google.com/docs/cli?hl=ko#install-cli-windows)
+  - [블로그](https://m.blog.naver.com/varkiry05/221202998292)
+
 - ### [firebase 적용하기]()
   - [firebase 설치 및 웹 서버 구축]()
   - [firebase 데이터 베이스 구축]()
