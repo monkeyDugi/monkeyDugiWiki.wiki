@@ -27,22 +27,28 @@ $ firebase init => firebase 프로젝트 초기화
 <br/>
 
 - 아까 만들어놓은 프로젝트가 있기 때문에 "Use an existing project"를 선택
+![2](https://user-images.githubusercontent.com/53487385/71825123-83c7be00-30de-11ea-957f-d369fabd3904.PNG)
 
 <br/>
 
-- 사용할 프로젝트 선택
+- 사용할 프로젝트 선택  
+![3](https://user-images.githubusercontent.com/53487385/71825155-93df9d80-30de-11ea-8aaa-9a1cf29cac3f.PNG)
 
 <br/>
 
 - firebase룰을 설정하기 위한 파일을 만들꺼냐고 물어본다. 일단 만들어보자. (나중에 콘솔 웹에서 설정디 된다고한다)
+![4](https://user-images.githubusercontent.com/53487385/71825201-a954c780-30de-11ea-85a7-4d34a82f8a8d.PNG)
 
 <br/>
 
 - 호스팅 셋팅 부분으로 public을 입력하고, 기본 url을 index.html로 하겠냐는 물음에 "y"를 선택
+![5](https://user-images.githubusercontent.com/53487385/71825232-c25d7880-30de-11ea-9fbd-97cfa5e0d497.PNG)
 
 <br/>
 
 - firebase 웹 서버 실행을 하면 5000포트로 public에 있는 index.html을 실행한다.
-
+```
+$ firebase serve
+```
 
 
