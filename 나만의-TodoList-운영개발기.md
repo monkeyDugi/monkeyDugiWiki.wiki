@@ -63,6 +63,88 @@ $ firebase serve
 <br/>
 
 ### firebase 데이터 베이스 구축
+- [공식문서 참고](https://firebase.google.com/docs/database/web/start)
 - firebase의 데이터 베이스느는 관계형 데이터 베이스가 아니라 JSON으로 관리가 된다.
+<br/>
 
+1. 권한 인증을 하지 않을 것 이므로 daatabase.rule.json에서 권한을 모두로 설정한다.
+```javascript
+{
+  "rules": {
+    ".read": true,
+    ".write": true
+  }
+}
+```
 
+<br/>
+
+2. 먼저 firebase 콘솔로 접속해서 웹앱을 추가하고 Firebase SDK snippet의 코드를 그대로 복사해서 소스에 넣는다.
+   - 밑에 "본인" 정보들은 웹앱 추가하면 다 보여줄 거임. 콘솔에도 다 있음
+```javascript
+    // head 태그에 추가
+    <script src="https://www.gstatic.com/firebasejs/7.6.1/firebase.js"></script>
+      // body 태그 최하단에 추가
+      // Your web app's Firebase configuration
+      var firebaseConfig = {
+        apiKey: "본인 apikey",
+        authDomain: "본인 projectId.firebaseapp.com",
+        databaseURL: "https://본인 projectId.firebaseio.com",
+        projectId: "본인 projectId",
+        storageBucket: "본인 projectId.appspot.com",
+        messagingSenderId: "본인 senderId",
+        appId: "본인 appId",
+        measurementId: "본인Id"
+      };
+      // Initialize Firebase
+      firebase.initializeApp(firebaseConfig);
+```
+
+<br/>
+
+3. 데이터 쓰기
+```javascript
+      // 매번 데이터를 최신으로 초기화 한다.
+      database.ref('test/').set({"name": "테스트2", "intro": "인삿말"})
+      database.ref('test/').set({"name": "테스트1", "intro": "인삿말1"})
+      // 매번 고유 키를 생성하여 그 밑에 데이터를 넣는다.
+      database.ref('test/').push({"name": "테스트2", "intro": "인삿말"})
+      database.ref('test/').push({"name": "테스트3", "거주지": "방화"})
+```
+
+<br/>
+
+4. 데이터 읽기
+```javascript
+      // 데이터 읽기
+      dataTestRef = database.ref('test/')
+      dataTestRef.on('child_added', function (data) {
+        console.log(data.val())
+      })
+```
+
+<br/>
+
+5. 데이터 수정
+- 해당 키값으로 수정을 한다.
+```javascript
+      // 데이터 수정
+      // push로 생성했을 때 생긴 key값을 가져와서 수정
+      dataTestRef = database.ref('test/')
+      dataTestRef.on('child_added', function (data) {
+        console.log(data.val(), 'key: ', data.key)
+      })
+      
+      dataTestRef = database.ref('test/-Ly4P4C_QVovB2-0Wc-7').update({
+        거주지: '가양2동'
+      })
+```
+
+<br/>
+
+6. 데이터 삭제
+- 위의 수정과 같이 키값을 가지고 삭제한다.
+```javascript
+      // 수정과 같이 키값을 가지고 삭제한다.
+      dataTestRef = database.ref('test/-Ly4P4C_QVovB2-0Wc-7').remove()
+```
