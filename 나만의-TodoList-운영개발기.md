@@ -6,8 +6,8 @@
 - ### [firebase 적용하기](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EB%82%98%EB%A7%8C%EC%9D%98-TodoList-%EC%9A%B4%EC%98%81%EA%B0%9C%EB%B0%9C%EA%B8%B0#firebase-%EC%A0%81%EC%9A%A9%ED%95%98%EA%B8%B0-1)
   - [firebase 설치 및 웹 서버 구축](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EB%82%98%EB%A7%8C%EC%9D%98-TodoList-%EC%9A%B4%EC%98%81%EA%B0%9C%EB%B0%9C%EA%B8%B0#firebase-%EC%84%A4%EC%B9%98-%EB%B0%8F-%EC%9B%B9-%EC%84%9C%EB%B2%84-%EA%B5%AC%EC%B6%95)
   - [firebase 데이터 베이스 구축](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EB%82%98%EB%A7%8C%EC%9D%98-TodoList-%EC%9A%B4%EC%98%81%EA%B0%9C%EB%B0%9C%EA%B8%B0#firebase-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B5%AC%EC%B6%95)
-- ### [firebase 배포하기]()
-
+  - [firebase 배포하기](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EB%82%98%EB%A7%8C%EC%9D%98-TodoList-%EC%9A%B4%EC%98%81%EA%B0%9C%EB%B0%9C%EA%B8%B0#firebase-%EB%B0%B0%ED%8F%AC%ED%95%98%EA%B8%B0-1)
+  - [후기](
 #
 
 # firebase 적용하기
@@ -150,7 +150,18 @@ $ firebase serve
       dataTestRef = database.ref('test/-Ly4P4C_QVovB2-0Wc-7').remove()
 ```
 
+<br/>
+
 ### firebase 배포하기
+- firebase 콘솔에 들어가서 Hosting 부분을 보면 도메인과 사용량 확인이 가능하다
 ```
 $ firebase deploy
 ```
+
+<br/>
+
+### 후기
+- 일단 연동만 했지만 확실히 서버언어가 필요없고, 항상 스프링, 스프링부트를 이용해서 
+  tomcat으로 서버를 띄우고, ec2로 호스팅을 했었는데 이러한 과정을 생략할 수 있어서 편할 것 같다.
+  하지만 JSON 구조이고, 관계형이 아니라는 점에서 규모가 커지면 어떻게 사용할까 의문이 든다. 아직 제대로 제대로
+  사용해보지 않아서 모르겠지만..
