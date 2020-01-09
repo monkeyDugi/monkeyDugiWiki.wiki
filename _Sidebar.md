@@ -7,4 +7,4 @@
 #
 
 # [나만의 TodoList 운영개발기](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EB%82%98%EB%A7%8C%EC%9D%98-TodoList-%EC%9A%B4%EC%98%81%EA%B0%9C%EB%B0%9C%EA%B8%B0)
-- Firebase 적용
+- [Firebase 적용](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EB%82%98%EB%A7%8C%EC%9D%98-TodoList-%EC%9A%B4%EC%98%81%EA%B0%9C%EB%B0%9C%EA%B8%B0#firebase-%EC%A0%81%EC%9A%A9%ED%95%98%EA%B8%B0-1)
