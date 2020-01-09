@@ -24,5 +24,5 @@ variable amount not initialized in the default constructor private final int amo
 - 해결
   - gradle을 다운 그레이드 한다.
     ```
-    gradlew wrapper --gradle-version 4.10.2
+    $ gradlew wrapper --gradle-version 4.10.2
     ```
