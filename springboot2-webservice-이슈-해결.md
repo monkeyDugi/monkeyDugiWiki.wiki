@@ -13,7 +13,8 @@ variable amount not initialized in the default constructor private final int amo
 <br/>
 
 - 원인
-  - gradle 버전이 5.2.1이라서 gradle이 lombok을 제대로 가져오지 못했다. build.gradle 파일의 내용을 보면
+  - gradle -> wrapper -> gradle-wrapper.properties에 가보면 
+    gradle 버전이 5.2.1이라서 gradle이 lombok을 제대로 가져오지 못했다. build.gradle 파일의 내용을 보면
     ```
     compile('org.projectlombok:lombok')
     ```
