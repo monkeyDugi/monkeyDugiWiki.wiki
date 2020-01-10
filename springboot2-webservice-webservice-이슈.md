@@ -1,9 +1,9 @@
 # 목차
-### - [에러]()
-- [@RequiredArgsConstructor 에러](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/springboot2-webservice-%EC%9D%B4%EC%8A%88-%ED%95%B4%EA%B2%B0#--requiredargsconstructor-%EC%97%90%EB%9F%AC)
+### - [에러](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/springboot2-webservice-webservice-%EC%9D%B4%EC%8A%88#%EC%97%90%EB%9F%AC)
+- [@RequiredArgsConstructor 에러](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/springboot2-webservice-webservice-%EC%9D%B4%EC%8A%88#--requiredargsconstructor-%EC%97%90%EB%9F%AC)
 
-### - [setter는 지양한다]()
-### - [생성자 보다 Builder를 지향한다]()
+### - [setter는 지양한다](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/springboot2-webservice-webservice-%EC%9D%B4%EC%8A%88#setter%EB%8A%94-%EC%A7%80%EC%96%91%ED%95%9C%EB%8B%A4)
+### - [생성자 보다 Builder를 지향한다](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/springboot2-webservice-webservice-%EC%9D%B4%EC%8A%88#%EC%83%9D%EC%84%B1%EC%9E%90-%EB%B3%B4%EB%8B%A4-builder%EB%A5%BC-%EC%A7%80%ED%96%A5%ED%95%9C%EB%8B%A4)
 #
 
 ### 에러
