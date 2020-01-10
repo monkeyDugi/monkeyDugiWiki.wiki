@@ -13,6 +13,9 @@
 
 # [인텔리제이](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%9D%B8%ED%85%94%EB%A6%AC%EC%A0%9C%EC%9D%B4)
 - [단축키](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%9D%B8%ED%85%94%EB%A6%AC%EC%A0%9C%EC%9D%B4#%EB%8B%A8%EC%B6%95%ED%82%A4)
+- [설정](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%9D%B8%ED%85%94%EB%A6%AC%EC%A0%9C%EC%9D%B4#%EC%84%A4%EC%A0%95)
+
+#
+
 # [springboot2-webservice 이슈](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/springboot2-webservice-%EC%9D%B4%EC%8A%88-%ED%95%B4%EA%B2%B0)
 - [RequiredArgsConstructor 에러](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/springboot2-webservice-%EC%9D%B4%EC%8A%88-%ED%95%B4%EA%B2%B0#--requiredargsconstructor-%EC%97%90%EB%9F%AC)
-- [설정](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%9D%B8%ED%85%94%EB%A6%AC%EC%A0%9C%EC%9D%B4#%EC%84%A4%EC%A0%95)
