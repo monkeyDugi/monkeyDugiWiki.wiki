@@ -1,9 +1,8 @@
 # 목차
-
+### - [에러]()
 - [@RequiredArgsConstructor 에러](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/springboot2-webservice-%EC%9D%B4%EC%8A%88-%ED%95%B4%EA%B2%B0#--requiredargsconstructor-%EC%97%90%EB%9F%AC)
 
 #
-### - 에러
 ###   - @RequiredArgsConstructor 에러
 - 에러 메세지
 ```
