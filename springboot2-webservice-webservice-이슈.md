@@ -4,6 +4,11 @@
 
 ### - [setter는 지양한다](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/springboot2-webservice-webservice-%EC%9D%B4%EC%8A%88#setter%EB%8A%94-%EC%A7%80%EC%96%91%ED%95%9C%EB%8B%A4)
 ### - [생성자 보다 Builder를 지향한다](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/springboot2-webservice-webservice-%EC%9D%B4%EC%8A%88#%EC%83%9D%EC%84%B1%EC%9E%90-%EB%B3%B4%EB%8B%A4-builder%EB%A5%BC-%EC%A7%80%ED%96%A5%ED%95%9C%EB%8B%A4)
+
+### - [domain패키지]()
+### - [application.properties]()
+- [쿼리로그 보기 설정]()
+
 #
 
 ### 에러
@@ -92,3 +97,22 @@ variable amount not initialized in the default constructor private final int amo
       .b(b)
       .build();
   ```
+#
+
+### domain 패키지
+- MyBatis에서 Dao
+- Entity와 Repository를 같이 묶는 이유
+  - Entity 클래스는 DB와 매핑되기 때문에 Repository 없이는 의미가 없기 때문에 항상 같이 다녀야 한다.
+    나중에 프로젝트가 커져 분리를 할 때도 항상 같이 다녀야 한다.
+
+#
+
+### application.properties 설정
+#### - 쿼리로그 보기 설정
+```
+# jpa 쿼리 로그
+spring.jpa.show_sql=true
+# MySQL 버전으로 쿼리 로그 설정
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL5InnoDBDialect
+```
+
