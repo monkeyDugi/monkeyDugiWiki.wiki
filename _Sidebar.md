@@ -18,4 +18,4 @@
 #
 
 # [springboot2-webservice 이슈](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/springboot2-webservice-webservice-%EC%9D%B4%EC%8A%88)
-- [RequiredArgsConstructor 에러](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/springboot2-webservice-%EC%9D%B4%EC%8A%88-%ED%95%B4%EA%B2%B0#--requiredargsconstructor-%EC%97%90%EB%9F%AC)
+- [RequiredArgsConstructor 에러](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/springboot2-webservice-webservice-%EC%9D%B4%EC%8A%88#--requiredargsconstructor-%EC%97%90%EB%9F%AC)
