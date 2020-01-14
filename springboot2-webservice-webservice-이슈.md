@@ -5,10 +5,16 @@
 ### - [setter는 지양한다](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/springboot2-webservice-webservice-%EC%9D%B4%EC%8A%88#setter%EB%8A%94-%EC%A7%80%EC%96%91%ED%95%9C%EB%8B%A4)
 ### - [생성자 보다 Builder를 지향한다](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/springboot2-webservice-webservice-%EC%9D%B4%EC%8A%88#%EC%83%9D%EC%84%B1%EC%9E%90-%EB%B3%B4%EB%8B%A4-builder%EB%A5%BC-%EC%A7%80%ED%96%A5%ED%95%9C%EB%8B%A4)
 
-### - [domain패키지]()
-### - [application.properties]()
-- [쿼리로그 보기 설정]()
+### - [domain패키지](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/springboot2-webservice-webservice-%EC%9D%B4%EC%8A%88#domain-%ED%8C%A8%ED%82%A4%EC%A7%80)
+### - [application.properties](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/springboot2-webservice-webservice-%EC%9D%B4%EC%8A%88#applicationproperties-%EC%84%A4%EC%A0%95)
+- [쿼리로그 보기 설정](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/springboot2-webservice-webservice-%EC%9D%B4%EC%8A%88#applicationproperties-%EC%84%A4%EC%A0%95)
 
+### - [등록/수정/조회 API 만들기]()
+- [API를 만들기 위해서는 총 3개의 클래스가 필요하다]()
+- [로직 처리는 어디서 할까?]()
+- [Dto와 Entity 클래스]()
+
+### - [스프링부트 관련]
 #
 
 ### 에러
@@ -115,4 +121,45 @@ spring.jpa.show_sql=true
 # MySQL 버전으로 쿼리 로그 설정
 spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL5InnoDBDialect
 ```
+
+<br/>
+
+### 등록/수정/조회 API 만들기
+#### - API를 만들기 위해서는 총 3개의 클래스가 필요하다.(page.101)
+1. Request 데이터를 받을 Dto
+2. API 요청을 받을 Controller
+3. 트랜잭션, 도메인 기능 간의 순서를 보장하는 Service
+
+ 내가 기존에 알던 방식과 다른 부분은 3번의 Service는 비지니스 로직을 처리하는 곳이 아니라 트랜잭션, 도메인 간 순서 보장의
+ 역할만 한다는 부분이다. 
+
+<br/>
+
+#### - 로직 처리는 어디서 할까?(page.101)
+로직 처리는 Domain에서 하며 밑에 설명을 참고
+- Web Layer
+- Service Layer
+- Repository Layer
+- Dtos
+- Domain Model
+
+<br/>
+
+#### - Dto와 Entity 클래스(page.108)
+- Entity 클래스와 거의 비슷한 형태인데 따로 Dto 클래스를 두는 이유
+1. Entity 클래스는 DB와 연결된 핵심 클래스로서 테이블이 생성되고, 스키마가 변경되는 클래스이다
+2. 화면 변경은 굉장히 사소한 기능 변경인데 이를 위해 테이블과 연결된 Entity 클래스를 변경하는 것은 너무 큰 변경임
+3. 수많은 서비스 클래스나 비지니스 로직들이 Entity 클래스를 기준으로 동작하기 때문에, 
+   Entity 클래스가 변경되면 많은 영향을 끼친다.
+4. 반면, Request, Response용으로 사용되는 Dot는 View를 위한 클래스라 수시로 변경되어도 된다.
+5. 즉, View Layer와 DB Layer는 꼭 분리를 하자
+
+<br/>
+
+### - 스프링부트 관련
+- @WebMvcTest의 경우 JPA기능이 작동하지 않기 때문에 사용하며, 스프링3.x부터 지원
+```
+TestRestTemplate(org.springframework.boot.test.web.client.TestRestTemplate)
+```
+
 
