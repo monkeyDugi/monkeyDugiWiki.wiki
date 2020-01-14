@@ -14,7 +14,9 @@
 - [로직 처리는 어디서 할까?]()
 - [Dto와 Entity 클래스]()
 
-### - [스프링부트 관련]
+### - [스프링부트 관련]()
+- [TestRestTemplate]()
+- [HttpEntity란]()
 #
 
 ### 에러
@@ -157,9 +159,19 @@ spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL5InnoDBDialec
 <br/>
 
 ### - 스프링부트 관련
+#### - TestRestTemplate란
 - @WebMvcTest의 경우 JPA기능이 작동하지 않기 때문에 사용하며, 스프링3.x부터 지원
 ```
 TestRestTemplate(org.springframework.boot.test.web.client.TestRestTemplate)
 ```
+![1](https://user-images.githubusercontent.com/53487385/72347197-eb06f300-371a-11ea-8952-6909c27fbc1f.PNG)
+
+<br/>
+
+#### - HttpEntity란
+
+1. HttpEntity는 Http 프로토콜 통신의 header, body정보를 저장할 수 있다.
+2. 이를 상속받은 클래스로 ResponseEntity, RequestEntity가 있다.
+3. 즉, 저장하는 것이 request이면 ReqeustEntity, response이면 ResoponseEntity가 관리 하게 된다.
 
 
