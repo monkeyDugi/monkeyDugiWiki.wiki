@@ -17,6 +17,7 @@
 ### - [스프링부트 관련]()
 - [TestRestTemplate]()
 - [HttpEntity란]()
+- [영속성 컨텍스트]()
 #
 
 ### 에러
@@ -124,7 +125,7 @@ spring.jpa.show_sql=true
 spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL5InnoDBDialect
 ```
 
-<br/>
+#
 
 ### 등록/수정/조회 API 만들기
 #### - API를 만들기 위해서는 총 3개의 클래스가 필요하다.(page.101)
@@ -158,6 +159,30 @@ spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL5InnoDBDialec
 
 <br/>
 
+#### - 영속성 컨텍스트(page.113)
+- 소스를 보면 repository에 update 날리는 부분이 없는데 update가 가능한이유는 영속성 컨텍스트 때문이다.
+1. JPA의 영속성 컨텍스트 이기 때문이다.
+2. 영속성 컨텍스트란 엔티티를 영구 저장하는 환경이다.
+3. JPA의 핵심은 엔티티가 영속성 컨테이너에 있냐 아니냐 이다.
+4. JPA의 엔티티 매니저가 활성화된 상태(Sptring Boot Jpa는 디폴트)로 트랜잭션 안에서 DB에서 데이터를 가져오면
+    영속성 컨텍스트가 유지된 상태이다.
+5. 이 상태에서 Entity 객체 값을 변경하면 트랜잭션이 끝나는 시점에 자동으로 update를 해서 update 쿼리를 날릴 필요가 없는 
+   것 이다.
+6. 이러한 개념을 더티체킹 이라고 한다.
+```java
+    @Transactional
+    public Long update(Long id, PostsUpdateRequestDto requestDto) {
+        Posts posts = postsRepository.findById(id).orElseThrow(() -> new
+                IllegalArgumentException("해당 사용자가 없습니다. id=" + id));
+
+        posts.update(requestDto.getTitle(), requestDto.getContent());
+
+        return id;
+    }
+```
+
+#
+
 ### - 스프링부트 관련
 #### - TestRestTemplate란
 - @WebMvcTest의 경우 JPA기능이 작동하지 않기 때문에 사용하며, 스프링3.x부터 지원
@@ -173,5 +198,5 @@ TestRestTemplate(org.springframework.boot.test.web.client.TestRestTemplate)
 1. HttpEntity는 Http 프로토콜 통신의 header, body정보를 저장할 수 있다.
 2. 이를 상속받은 클래스로 ResponseEntity, RequestEntity가 있다.
 3. 즉, 저장하는 것이 request이면 ReqeustEntity, response이면 ResoponseEntity가 관리 하게 된다.
-
+[공문참고](https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/http/HttpEntity.html)
 
