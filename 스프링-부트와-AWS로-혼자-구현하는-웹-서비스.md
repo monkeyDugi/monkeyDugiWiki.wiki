@@ -1,6 +1,3 @@
-# 스프링 부트와 AWS로 혼자 구현하는 웹 서비스 책을 공부하며 대충 정리하는 위키
-#
-
 # 스프링부트 + JPA + AWS 기초
 # 버전
 - SpringBoot : 2.7.1.RELEASE
@@ -30,7 +27,12 @@
 ### - [IOC란](https://github.com/monkeyDugi/springboot2-webservice#--ioc%EB%9E%80inversion-of-control-%EC%A0%9C%EC%96%B4%EC%9D%98-%EC%97%AD%EC%A0%84)
 ### - [DI란](https://github.com/monkeyDugi/springboot2-webservice#--didependency-injection-%EC%9D%98%EC%A1%B4%EC%84%B1-%EC%A3%BC%EC%9E%85)
 ### - [JPA Auditing으로 생성시간/수정시간 자동화 하기](https://github.com/monkeyDugi/springboot2-webservice#--jpa-auditing%EC%9C%BC%EB%A1%9C-%EC%83%9D%EC%84%B1%EC%8B%9C%EA%B0%84%EC%88%98%EC%A0%95%EC%8B%9C%EA%B0%84-%EC%9E%90%EB%8F%99%ED%99%94-%ED%95%98%EA%B8%B0-1)
-#
+### - [프론트 상식]()
+- [머스테치]()
+- [페이지 로딩 속도 높이기]()
+- [정적파일(.css, .js, .png.....) 기본경로]()
+- [각 js 파일의 유효범위 만들기]()
+
 
 ### 에러
 ####   - @RequiredArgsConstructor 에러
@@ -321,4 +323,113 @@ import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 ```java
 assertThat(posts.getCreateDate()).isAfter(now);
 ```
+
 #
+
+### 프론트 상식
+#### - 머스테치
+- 머치테치란?(mustache)
+  - JSP처럼 HTML을 만들어 주는 템플릿 엔진
+  - 문법 간단
+  - 로직 코드 사용 불가로 오직 View의 역할만 하여, 서버와 확실힌 분리
+  - Mustache.js와 Mustache.java가 있어, 하나의 문법으로 클라이언트/서버 템플릿 모두 사용 가능
+- 설치
+  - 인텔리제이 플러그인에서 Hanldebars/Mustache 설치
+  - build.gradle에 추가
+```
+compile('org.springframework.boot:spring-boot-starter-mustache')
+```
+
+<br/>
+
+- .mustache 기본경로
+```
+src/main/resources/templates/어쩌구.mustache를 읽는다.
+```
+
+<br/>
+
+- 기본 문법  
+
+{{>layout/header}}
+```html
+{{>}} => 현재 머스테치 파일 기준으로 다른 파일 가져오기
+```
+
+<br/>
+
+{{#posts}} : for문과 같은 List 순회  
+{{title}} : List에서 뽑아낸 필드
+```html
+{{#posts}}
+    <tr>
+        <td>{{id}}</td>
+        <td>{{title}}</td>
+        <td>{{author}}</td>
+        <td>{{modifiedDate}}</td>
+    </tr>
+{{/posts}}
+```
+            
+<br/>
+
+#### - 페이지 로딩 속도 높이기
+- 기본적으로 화면 로딩은 head부분이 다 실행되고 body가 실행된다. 그렇기 때문에 로딩 속도를 높이기 위해서는
+  css를 헤더 놓고, js를 body에 놓는게 좋다. 
+  
+<br/>
+
+#### - 정적파일(.css, .js, .png.....) 기본경로
+```
+src/main/resources/templates/static/
+```
+
+<br/>
+
+#### - 각 js 파일의 유효범위 만들기
+- 예제코드1(올바르지 못함)  
+  코드를보면 다른 js파일에서 동일한 함수를 초기화 했다. 결과는 html에서 늦게 실행된 .js파일의 init()이 실행된다.
+  브라우저의 scope는 공용 공간이기 때문이다. 실무에서는 소스가 굉장히 많기 때문에 저런 일이 빈번하다.
+  이를 방지하기 위한 코드를 다음 코드에서 살펴보자. 
+```javascript
+// index1.js
+var init = function () {...}
+var save = function () {...}
+
+init()
+==============================================
+// index2.js
+var init = function () {...}
+var save = function () {...}
+
+init()
+```
+
+<br/>
+
+- 개선코드
+이렇게 하면 해당 함수는 index1 객체 안에서만 유효하므로 다른 .js파일의 내용과 겹칠 일이 없어진다.
+```javascript
+var index1 = {
+    init: function () {...},
+    save: function () {...}
+}
+
+index1.init()
+```  
+
+#
+
+### 쿼리관련 정보
+- 규모가 있는 프로젝트에서 데이터 조회는 FK의 조인, 복잡한 조건 등으로 인해 Entity 클래스로만 처리하기
+  쉽지 않기 때문에 querydsl, jooq, MyBatis 등을 추가로 사용한다.
+  그리고 등록/수정/삭제 등은 SpringDataJpa를 사용하며, 
+  querydsl 추천
+  
+  이유는
+  1. 타입 안정성
+  - 단순 문자열 쿼리가 아니라, 메서드 기반 쿼리이기 때문에 오타나 존재하지 않는 컬럼을 명시할 경우 IDE에서
+    자동 검출. jooq은 가능하지만, MyBatis 불가  
+    
+  2. JPA를 사용하는 곳에서는 Querydsl을 많이 사용
+  3. 레퍼런스가 많음
