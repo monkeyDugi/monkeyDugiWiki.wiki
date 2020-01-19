@@ -33,6 +33,7 @@
 - [정적파일(.css, .js, .png.....) 기본경로]()
 - [각 js 파일의 유효범위 만들기]()
 ### - [쿼리관련 정보]()
+### -[스프링 시큐리티와 OAuth2.0으로 구글 로그인 구현]()
 
 #
 
@@ -435,3 +436,77 @@ index1.init()
     
   2. JPA를 사용하는 곳에서는 Querydsl을 많이 사용
   3. 레퍼런스가 많음
+  
+### 스프링 시큐리티와 OAuth2.0으로 구글 로그인 구현
+#### - 소셜로그인을 사용하는 이유
+- 소셜 로그인을 사용하면 보안, 비밀번호 찾기, 비밀번호 변경, 회원정보 변경, 인증 등의  
+개발이 필요없이 구글이나 네이버 등의 기능을 사용하기 때문에 서비스 개발에만 집중할 수 있다.  
+
+<br/>
+
+- OAuth2 연동 방법이 스프링부트 1.5와 스프링부트2.x에서 다른데 apllication.properties의 정보를 보면  
+- 스프링부트 1.5
+```
+google:
+  client:
+    clientId: 인증정보
+    clientSecret: 인증정보
+    accessTokenUri: https://accounts.google.com/o/oauth2/token
+    userAuthorizationUri: https://accounts.google.com/o/oauth2/auth
+    clientAuthenticationScheme: form
+    scope: email.profile
+  resource:
+  userInfoUri: https://www.googleapis.com/oauth2/v2/userifo
+```
+
+<br/>
+
+- 스프링부트 2.x
+```
+spring:
+  security:
+    oauth2:
+      client:
+        clientId: 인증정보
+        clientSecret: 인증정보
+```
+스프링부트 2.x에서도 라이브러리를 사용하면 스프링부트1.5와 같은 설정 으로 사용할 수 있다.  
+ ```
+spring-security-oauth2-autoconfigure
+```
+하지만 스프링부트 2.x 방식인 Spring Security Oauth2 Client 라이브러리를 사용하는 것이 좋다.  
+왜냐하면, 앞으로 기존에 스프링부트1.5 에서 사용되던 spring-security-oauth의 업데이트는 더 이상
+없기 때문이다.          
+
+<br/>
+
+#### - 구글 서비스 등록
+[구글 서비스 등록하기](https://console.cloud.google.com)(page.167참고)  
+
+#### - 스프링 시큐리티 설정
+- build.gradle에 추가
+```
+compile('org.springframework.boot:spring-boot-starter-oauth2-client') 
+```
+
+<br/>
+
+#### - 애플리 케이션 재시작 시 로그인 세션 유지하기
+- 세션이 내장 톰캣 메모리에 저장되기 때문에 서버 재시작 시 세션도 초기화 되기 때문에 로그인이 해제되게 된다.  
+
+- 해결방법으로 데이터베이스에 세션 정보를 저장하는 방법이 있다.
+  - 설정방법
+    - build.grale에 의존성 추가
+    ```
+    compile('org.springframework.session:spring-session-jdbc')
+    ```
+    
+    <br/>
+    
+    - application.properties에 세션 저장소를 jdbc로 선택
+    ```
+    spring.session.store-type=jdbc
+    ```
+    위와 같이 설정을 하면 jpa에 의해서 자동으로 SPRING_SESSION, SPRING_SESSION_ATTRIBUTES 테이블이 생성된다.
+
+
