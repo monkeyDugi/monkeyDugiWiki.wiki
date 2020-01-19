@@ -6,34 +6,38 @@
 - Junit : 4.12
 
 # 정리
-### - [에러](https://github.com/monkeyDugi/springboot2-webservice#%EC%97%90%EB%9F%AC)
-- [@RequiredArgsConstructor 에러](https://github.com/monkeyDugi/springboot2-webservice#%EC%97%90%EB%9F%AC)
+### - [에러](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#%EC%97%90%EB%9F%AC)
+- [@RequiredArgsConstructor 에러](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--requiredargsconstructor-%EC%97%90%EB%9F%AC)
 
-### - [setter는 지양한다](https://github.com/monkeyDugi/springboot2-webservice#setter%EB%8A%94-%EC%A7%80%EC%96%91%ED%95%9C%EB%8B%A4)
-### - [생성자 보다 Builder를 지향한다](https://github.com/monkeyDugi/springboot2-webservice#%EC%83%9D%EC%84%B1%EC%9E%90-%EB%B3%B4%EB%8B%A4-builder%EB%A5%BC-%EC%A7%80%ED%96%A5%ED%95%9C%EB%8B%A4)
+### - [setter는 지양한다](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#setter%EB%8A%94-%EC%A7%80%EC%96%91%ED%95%9C%EB%8B%A4)
+### - [생성자 보다 Builder를 지향한다](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#%EC%83%9D%EC%84%B1%EC%9E%90-%EB%B3%B4%EB%8B%A4-builder%EB%A5%BC-%EC%A7%80%ED%96%A5%ED%95%9C%EB%8B%A4)
 
-### - [domain패키지](https://github.com/monkeyDugi/springboot2-webservice#domain-%ED%8C%A8%ED%82%A4%EC%A7%80)
-### - [application.properties](https://github.com/monkeyDugi/springboot2-webservice#applicationproperties-%EC%84%A4%EC%A0%95)
-- [쿼리로그 보기 설정](https://github.com/monkeyDugi/springboot2-webservice#--%EC%BF%BC%EB%A6%AC%EB%A1%9C%EA%B7%B8-%EB%B3%B4%EA%B8%B0-%EC%84%A4%EC%A0%95)
+### - [domain패키지](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#domain-%ED%8C%A8%ED%82%A4%EC%A7%80)
+### - [application.properties](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#applicationproperties-%EC%84%A4%EC%A0%95)
+- [쿼리로그 보기 설정](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%EC%BF%BC%EB%A6%AC%EB%A1%9C%EA%B7%B8-%EB%B3%B4%EA%B8%B0-%EC%84%A4%EC%A0%95)
 
-### - [등록/수정/조회 API 만들기](https://github.com/monkeyDugi/springboot2-webservice#%EB%93%B1%EB%A1%9D%EC%88%98%EC%A0%95%EC%A1%B0%ED%9A%8C-api-%EB%A7%8C%EB%93%A4%EA%B8%B0)
-- [API를 만들기 위해서는 총 3개의 클래스가 필요하다](https://github.com/monkeyDugi/springboot2-webservice#--api%EB%A5%BC-%EB%A7%8C%EB%93%A4%EA%B8%B0-%EC%9C%84%ED%95%B4%EC%84%9C%EB%8A%94-%EC%B4%9D-3%EA%B0%9C%EC%9D%98-%ED%81%B4%EB%9E%98%EC%8A%A4%EA%B0%80-%ED%95%84%EC%9A%94%ED%95%98%EB%8B%A4page101)
-- [로직 처리는 어디서 할까?](https://github.com/monkeyDugi/springboot2-webservice#--%EB%A1%9C%EC%A7%81-%EC%B2%98%EB%A6%AC%EB%8A%94-%EC%96%B4%EB%94%94%EC%84%9C-%ED%95%A0%EA%B9%8Cpage101)
-- [Dto와 Entity 클래스](https://github.com/monkeyDugi/springboot2-webservice#--dto%EC%99%80-entity-%ED%81%B4%EB%9E%98%EC%8A%A4page108)
+### - [등록/수정/조회 API 만들기](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#%EB%93%B1%EB%A1%9D%EC%88%98%EC%A0%95%EC%A1%B0%ED%9A%8C-api-%EB%A7%8C%EB%93%A4%EA%B8%B0)
+- [API를 만들기 위해서는 총 3개의 클래스가 필요하다](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--api%EB%A5%BC-%EB%A7%8C%EB%93%A4%EA%B8%B0-%EC%9C%84%ED%95%B4%EC%84%9C%EB%8A%94-%EC%B4%9D-3%EA%B0%9C%EC%9D%98-%ED%81%B4%EB%9E%98%EC%8A%A4%EA%B0%80-%ED%95%84%EC%9A%94%ED%95%98%EB%8B%A4page101)
+- [로직 처리는 어디서 할까?](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%EB%A1%9C%EC%A7%81-%EC%B2%98%EB%A6%AC%EB%8A%94-%EC%96%B4%EB%94%94%EC%84%9C-%ED%95%A0%EA%B9%8Cpage101)
+- [Dto와 Entity 클래스](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--dto%EC%99%80-entity-%ED%81%B4%EB%9E%98%EC%8A%A4page108)
 
-### - [TestRestTemplate](https://github.com/monkeyDugi/springboot2-webservice#--%EC%98%81%EC%86%8D%EC%84%B1-%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8page113)
-### - [HttpEntity란](https://github.com/monkeyDugi/springboot2-webservice#--testresttemplate%EB%9E%80)
-### - [영속성 컨텍스트](https://github.com/monkeyDugi/springboot2-webservice#--httpentity%EB%9E%80-1)
-### - [IOC란](https://github.com/monkeyDugi/springboot2-webservice#--ioc%EB%9E%80inversion-of-control-%EC%A0%9C%EC%96%B4%EC%9D%98-%EC%97%AD%EC%A0%84)
-### - [DI란](https://github.com/monkeyDugi/springboot2-webservice#--didependency-injection-%EC%9D%98%EC%A1%B4%EC%84%B1-%EC%A3%BC%EC%9E%85)
-### - [JPA Auditing으로 생성시간/수정시간 자동화 하기](https://github.com/monkeyDugi/springboot2-webservice#--jpa-auditing%EC%9C%BC%EB%A1%9C-%EC%83%9D%EC%84%B1%EC%8B%9C%EA%B0%84%EC%88%98%EC%A0%95%EC%8B%9C%EA%B0%84-%EC%9E%90%EB%8F%99%ED%99%94-%ED%95%98%EA%B8%B0-1)
-### - [프론트 상식]()
-- [머스테치]()
-- [페이지 로딩 속도 높이기]()
-- [정적파일(.css, .js, .png.....) 기본경로]()
-- [각 js 파일의 유효범위 만들기]()
-### - [쿼리관련 정보]()
-### -[스프링 시큐리티와 OAuth2.0으로 구글 로그인 구현]()
+### - [영속성 컨텍스트](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%EC%98%81%EC%86%8D%EC%84%B1-%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8page113)
+### - [TestRestTemplate](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--testresttemplate%EB%9E%80)
+### - [HttpEntity란](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--testresttemplate%EB%9E%80)
+### - [IOC란](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--ioc%EB%9E%80inversion-of-control-%EC%A0%9C%EC%96%B4%EC%9D%98-%EC%97%AD%EC%A0%84)
+### - [DI란](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--didependency-injection-%EC%9D%98%EC%A1%B4%EC%84%B1-%EC%A3%BC%EC%9E%85)
+### - [JPA Auditing으로 생성시간/수정시간 자동화 하기](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--jpa-auditing%EC%9C%BC%EB%A1%9C-%EC%83%9D%EC%84%B1%EC%8B%9C%EA%B0%84%EC%88%98%EC%A0%95%EC%8B%9C%EA%B0%84-%EC%9E%90%EB%8F%99%ED%99%94-%ED%95%98%EA%B8%B0-1)
+### - [프론트 상식](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#%ED%94%84%EB%A1%A0%ED%8A%B8-%EC%83%81%EC%8B%9D)
+- [머스테치](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%EB%A8%B8%EC%8A%A4%ED%85%8C%EC%B9%98)
+- [페이지 로딩 속도 높이기](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%ED%8E%98%EC%9D%B4%EC%A7%80-%EB%A1%9C%EB%94%A9-%EC%86%8D%EB%8F%84-%EB%86%92%EC%9D%B4%EA%B8%B0)
+- [정적파일(.css, .js, .png.....) 기본경로](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%EC%A0%95%EC%A0%81%ED%8C%8C%EC%9D%BCcss-js-png-%EA%B8%B0%EB%B3%B8%EA%B2%BD%EB%A1%9C)
+- [각 js 파일의 유효범위 만들기](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%EA%B0%81-js-%ED%8C%8C%EC%9D%BC%EC%9D%98-%EC%9C%A0%ED%9A%A8%EB%B2%94%EC%9C%84-%EB%A7%8C%EB%93%A4%EA%B8%B0)
+### - [쿼리관련 정보](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#%EC%BF%BC%EB%A6%AC%EA%B4%80%EB%A0%A8-%EC%A0%95%EB%B3%B4)
+### -[스프링 시큐리티와 OAuth2.0으로 구글 로그인 구현](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#%EC%8A%A4%ED%94%84%EB%A7%81-%EC%8B%9C%ED%81%90%EB%A6%AC%ED%8B%B0%EC%99%80-oauth20%EC%9C%BC%EB%A1%9C-%EA%B5%AC%EA%B8%80-%EB%A1%9C%EA%B7%B8%EC%9D%B8-%EA%B5%AC%ED%98%84)
+- [소셜로그인을 사용하는 이유](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%EC%86%8C%EC%85%9C%EB%A1%9C%EA%B7%B8%EC%9D%B8%EC%9D%84-%EC%82%AC%EC%9A%A9%ED%95%98%EB%8A%94-%EC%9D%B4%EC%9C%A0)
+- [구글 서비스 등록](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%EA%B5%AC%EA%B8%80-%EC%84%9C%EB%B9%84%EC%8A%A4-%EB%93%B1%EB%A1%9D)
+- [스프링 시큐리티 설정](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%EC%8A%A4%ED%94%84%EB%A7%81-%EC%8B%9C%ED%81%90%EB%A6%AC%ED%8B%B0-%EC%84%A4%EC%A0%95)
+- [애플리케이션 재시작 시 로그인 세션 유지하기](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%EC%95%A0%ED%94%8C%EB%A6%AC-%EC%BC%80%EC%9D%B4%EC%85%98-%EC%9E%AC%EC%8B%9C%EC%9E%91-%EC%8B%9C-%EB%A1%9C%EA%B7%B8%EC%9D%B8-%EC%84%B8%EC%85%98-%EC%9C%A0%EC%A7%80%ED%95%98%EA%B8%B0)
 
 #
 
@@ -437,6 +441,8 @@ index1.init()
   2. JPA를 사용하는 곳에서는 Querydsl을 많이 사용
   3. 레퍼런스가 많음
   
+#
+
 ### 스프링 시큐리티와 OAuth2.0으로 구글 로그인 구현
 #### - 소셜로그인을 사용하는 이유
 - 소셜 로그인을 사용하면 보안, 비밀번호 찾기, 비밀번호 변경, 회원정보 변경, 인증 등의  
