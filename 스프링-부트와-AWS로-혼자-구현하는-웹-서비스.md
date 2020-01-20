@@ -38,11 +38,17 @@
 - [구글 서비스 등록](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%EA%B5%AC%EA%B8%80-%EC%84%9C%EB%B9%84%EC%8A%A4-%EB%93%B1%EB%A1%9D)
 - [스프링 시큐리티 설정](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%EC%8A%A4%ED%94%84%EB%A7%81-%EC%8B%9C%ED%81%90%EB%A6%AC%ED%8B%B0-%EC%84%A4%EC%A0%95)
 - [애플리케이션 재시작 시 로그인 세션 유지하기](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%EC%95%A0%ED%94%8C%EB%A6%AC-%EC%BC%80%EC%9D%B4%EC%85%98-%EC%9E%AC%EC%8B%9C%EC%9E%91-%EC%8B%9C-%EB%A1%9C%EA%B7%B8%EC%9D%B8-%EC%84%B8%EC%85%98-%EC%9C%A0%EC%A7%80%ED%95%98%EA%B8%B0)
+- [네이버 서비스 등록]()
 
+### - [아마존 리눅스 1 서버 설정]()
+- [java8 설치]()
+- [타임존 변경]()
+- [Hostname 변경]()
+- [/etc/hosts에 변경한 hostname 등록]()
 #
 
 ### 에러
-####   - @RequiredArgsConstructor 에러
+#### - @RequiredArgsConstructor 에러
 - 에러 메세지
 ```
 variable amount not initialized in the default constructor private final int amount;
@@ -515,4 +521,74 @@ compile('org.springframework.boot:spring-boot-starter-oauth2-client')
     ```
     위와 같이 설정을 하면 jpa에 의해서 자동으로 SPRING_SESSION, SPRING_SESSION_ATTRIBUTES 테이블이 생성된다.
 
+<br/>
 
+#### - 네이버 서비스 등록하기(page.204)
+
+#
+
+### - 아마존 리눅스 1 서버 설정
+#### - java8 설치
+- java8 설치
+```
+$ sudo yum install -y java-1.8.0-openjdk-devel.x86_64
+```
+
+<br/>
+
+- 인스턴스의 java 버전을 8로 변경
+```androiddatabinding
+$ sudo /usr/sbin/alternatives --config java
+```
+
+<br/>
+
+- 사용하지 않는 java7제거(기본버전이 7이다)
+```androiddatabinding
+$ sudo yum remove java-1.7.0-openjdk
+
+# 버젼 확인
+$ java -version
+```
+
+<br/>
+
+#### - 타임존 변경(기본 서버 시간이 미국으로 되어 있기 때문에 한국 시간대로 설정)
+- 타임존 변경
+```androiddatabinding
+$ sudo rm /etc/localtime
+$ sudo ln -s /usr/share/zoneinfo/Asia/Seoul /etc/localtime
+
+# 변경된 시간 확인
+$ date
+```
+
+<br/>
+
+#### - Hostname 변경(서버의 별명 설정)
+- 해당 파일 열어서 HOSTNAME부분을 원하는 이름으로 변경
+```androiddatabinding
+$ sudo vim /etc/sysconfig/network
+
+# 완료 후 서버 재부팅
+$ sudo rebbot
+```
+
+#### - /etc/hosts에 변경한 hostname 등록
+- 호스트 주소를 찾을 때 가장 먼저 검색해 보는 곳이라고 한다. 등록하지 않으면 장애가 발생 가능성이 있다고 한다.
+```androiddatabinding
+$ sudo vim /etc/hosts
+
+# 내용 추가
+127.0.0.1   등록한 HOSTNAME
+```
+
+<br/>
+
+- 등록확인
+```androiddatabinding
+curl 등록한 호스트 이름
+
+# 등록 실패 시 (6) 에러
+# 등록 성공 시 (7) 에러
+```
