@@ -40,11 +40,11 @@
 - [애플리케이션 재시작 시 로그인 세션 유지하기](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%EC%95%A0%ED%94%8C%EB%A6%AC-%EC%BC%80%EC%9D%B4%EC%85%98-%EC%9E%AC%EC%8B%9C%EC%9E%91-%EC%8B%9C-%EB%A1%9C%EA%B7%B8%EC%9D%B8-%EC%84%B8%EC%85%98-%EC%9C%A0%EC%A7%80%ED%95%98%EA%B8%B0)
 - [네이버 서비스 등록]()
 
-### - [아마존 리눅스 1 서버 설정]()
-- [java8 설치]()
-- [타임존 변경]()
-- [Hostname 변경]()
-- [/etc/hosts에 변경한 hostname 등록]()
+### - [아마존 리눅스 1 서버 설정](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%EC%95%84%EB%A7%88%EC%A1%B4-%EB%A6%AC%EB%88%85%EC%8A%A4-1-%EC%84%9C%EB%B2%84-%EC%84%A4%EC%A0%95-1)
+- [java8 설치](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--java8-%EC%84%A4%EC%B9%98)
+- [타임존 변경](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%ED%83%80%EC%9E%84%EC%A1%B4-%EB%B3%80%EA%B2%BD%EA%B8%B0%EB%B3%B8-%EC%84%9C%EB%B2%84-%EC%8B%9C%EA%B0%84%EC%9D%B4-%EB%AF%B8%EA%B5%AD%EC%9C%BC%EB%A1%9C-%EB%90%98%EC%96%B4-%EC%9E%88%EA%B8%B0-%EB%95%8C%EB%AC%B8%EC%97%90-%ED%95%9C%EA%B5%AD-%EC%8B%9C%EA%B0%84%EB%8C%80%EB%A1%9C-%EC%84%A4%EC%A0%95)
+- [Hostname 변경](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--hostname-%EB%B3%80%EA%B2%BD%EC%84%9C%EB%B2%84%EC%9D%98-%EB%B3%84%EB%AA%85-%EC%84%A4%EC%A0%95)
+- [/etc/hosts에 변경한 hostname 등록](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--etchosts%EC%97%90-%EB%B3%80%EA%B2%BD%ED%95%9C-hostname-%EB%93%B1%EB%A1%9D)
 #
 
 ### 에러
