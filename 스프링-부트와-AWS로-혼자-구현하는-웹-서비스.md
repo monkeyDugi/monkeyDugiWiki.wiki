@@ -45,6 +45,11 @@
 - [타임존 변경](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%ED%83%80%EC%9E%84%EC%A1%B4-%EB%B3%80%EA%B2%BD%EA%B8%B0%EB%B3%B8-%EC%84%9C%EB%B2%84-%EC%8B%9C%EA%B0%84%EC%9D%B4-%EB%AF%B8%EA%B5%AD%EC%9C%BC%EB%A1%9C-%EB%90%98%EC%96%B4-%EC%9E%88%EA%B8%B0-%EB%95%8C%EB%AC%B8%EC%97%90-%ED%95%9C%EA%B5%AD-%EC%8B%9C%EA%B0%84%EB%8C%80%EB%A1%9C-%EC%84%A4%EC%A0%95)
 - [Hostname 변경](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--hostname-%EB%B3%80%EA%B2%BD%EC%84%9C%EB%B2%84%EC%9D%98-%EB%B3%84%EB%AA%85-%EC%84%A4%EC%A0%95)
 - [/etc/hosts에 변경한 hostname 등록](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--etchosts%EC%97%90-%EB%B3%80%EA%B2%BD%ED%95%9C-hostname-%EB%93%B1%EB%A1%9D)
+
+### - [아마존 RDS]()
+- [RDS 설정완료 후 쿼리로 설정 확인]()
+- [EC2에서 RDS 접근하기]()
+
 #
 
 ### 에러
@@ -591,4 +596,39 @@ curl 등록한 호스트 이름
 
 # 등록 실패 시 (6) 에러
 # 등록 성공 시 (7) 에러
+```
+
+#
+
+### - 아마존 RDS
+#### - RDS 설정완료 후 쿼리로 설정 확인
+```
+# 쿼리를 수행할 스키마(데이터베이스) 선택
+use 웹 콘솔에서 지정한 데이터베이스명;
+
+# 현재의 character_set, collaction 설정 확인
+show variables like 'c%';
+
+# character_set, collaction를 utf8mb4로 변경
+ALTER DATABASE monkey_springboot2_webservice
+CHARACTER SET = 'utf8mb4'
+COLLATE = 'utf8mb4_general_ci';
+
+# 타임존(한국시간으로 되었는지) 확인
+select @@time_zone, now();
+```
+
+<br/>
+
+#### - EC2에서 RDS 접근하기
+- RDS를 사용하기 때문에 EC2에 mysql을 설치하지 않고 mysql cli만 설치한다
+```
+$ sudo yum install mysql
+```
+
+<br/>
+
+- RDS에 접속하기
+```androiddatabinding
+- mysql -u 마스터계정 -p -h host주소(RDS 엔드포인트)
 ```
