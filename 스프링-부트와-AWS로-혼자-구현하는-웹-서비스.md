@@ -46,9 +46,9 @@
 - [Hostname 변경](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--hostname-%EB%B3%80%EA%B2%BD%EC%84%9C%EB%B2%84%EC%9D%98-%EB%B3%84%EB%AA%85-%EC%84%A4%EC%A0%95)
 - [/etc/hosts에 변경한 hostname 등록](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--etchosts%EC%97%90-%EB%B3%80%EA%B2%BD%ED%95%9C-hostname-%EB%93%B1%EB%A1%9D)
 
-### - [아마존 RDS]()
-- [RDS 설정완료 후 쿼리로 설정 확인]()
-- [EC2에서 RDS 접근하기]()
+### - [아마존 RDS](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%EC%95%84%EB%A7%88%EC%A1%B4-rds-1)
+- [RDS 설정완료 후 쿼리로 설정 확인](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--rds-%EC%84%A4%EC%A0%95%EC%99%84%EB%A3%8C-%ED%9B%84-%EC%BF%BC%EB%A6%AC%EB%A1%9C-%EC%84%A4%EC%A0%95-%ED%99%95%EC%9D%B8)
+- [EC2에서 RDS 접근하기](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--ec2%EC%97%90%EC%84%9C-rds-%EC%A0%91%EA%B7%BC%ED%95%98%EA%B8%B0)
 
 #
 
