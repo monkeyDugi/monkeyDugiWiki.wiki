@@ -50,11 +50,11 @@
 - [RDS 설정완료 후 쿼리로 설정 확인](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--rds-%EC%84%A4%EC%A0%95%EC%99%84%EB%A3%8C-%ED%9B%84-%EC%BF%BC%EB%A6%AC%EB%A1%9C-%EC%84%A4%EC%A0%95-%ED%99%95%EC%9D%B8)
 - [EC2에서 RDS 접근하기](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--ec2%EC%97%90%EC%84%9C-rds-%EC%A0%91%EA%B7%BC%ED%95%98%EA%B8%B0)
 
-### -[EC2 서버에 프로젝트 배포하기]()
-- [EC2에 소스클론]()
-- [배포 스크립트 만들기]()
-- [스프링부트 프로젝트로 RDS 접근하기]()
-- [EC2에서 소셜 로그인 하기(p.311참고)]()
+### -[EC2 서버에 프로젝트 배포하기](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--ec2-%EC%84%9C%EB%B2%84%EC%97%90-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%B0%B0%ED%8F%AC%ED%95%98%EA%B8%B0)
+- [EC2에 소스클론](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--ec2%EC%97%90-%EC%86%8C%EC%8A%A4-%ED%81%B4%EB%A1%A0)
+- [배포 스크립트 만들기](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%EB%B0%B0%ED%8F%AC-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8-%EB%A7%8C%EB%93%A4%EA%B8%B0)
+- [스프링부트 프로젝트로 RDS 접근하기](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#%EC%8A%A4%ED%94%84%EB%A6%BD%EB%B6%80%ED%8A%B8-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EB%A1%9C-rds-%EC%A0%91%EA%B7%BC%ED%95%98%EA%B8%B0p306%EC%B0%B8%EA%B3%A0)
+- [EC2에서 소셜 로그인 하기](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#ec2%EC%97%90%EC%84%9C-%EC%86%8C%EC%85%9C-%EB%A1%9C%EA%B7%B8%EC%9D%B8-%ED%95%98%EA%B8%B0p311%EC%B0%B8%EA%B3%A0)
 
 #
 
@@ -783,7 +783,7 @@ $ vim nohup.out
       ```
 <br/>
 
-#### 스프립부트 프로젝트로 RDS 접근하기(p.306참고)
+#### - 스프립부트 프로젝트로 RDS 접근하기(p.306참고)
 - deploy.sh 수정
 ```shell script
 nohup java -jar \
@@ -808,7 +808,7 @@ spring.datasource.driver-class-name=org.mariadb.jdbc.Driver
 
 <br/>
 
-#### EC2에서 소셜 로그인 하기(p.311참고)
+#### - EC2에서 소셜 로그인 하기(p.311참고)
 - 구글은 여러개 등록이 가능하여 로컬(개발), 실서버에서 모두 사용 가능하지만  
   네이버는 한개만 지원된다. 즉, 실서버를 등록하면 로컬에서는 안된다.
   
