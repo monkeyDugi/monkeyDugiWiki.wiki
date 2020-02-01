@@ -783,7 +783,7 @@ $ vim nohup.out
       ```
 <br/>
 
-####- 스프립부트 프로젝트로 RDS 접근하기(p.306참고)
+#### 스프립부트 프로젝트로 RDS 접근하기(p.306참고)
 - deploy.sh 수정
 ```shell script
 nohup java -jar \
