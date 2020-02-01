@@ -50,6 +50,12 @@
 - [RDS 설정완료 후 쿼리로 설정 확인](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--rds-%EC%84%A4%EC%A0%95%EC%99%84%EB%A3%8C-%ED%9B%84-%EC%BF%BC%EB%A6%AC%EB%A1%9C-%EC%84%A4%EC%A0%95-%ED%99%95%EC%9D%B8)
 - [EC2에서 RDS 접근하기](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--ec2%EC%97%90%EC%84%9C-rds-%EC%A0%91%EA%B7%BC%ED%95%98%EA%B8%B0)
 
+### -[EC2 서버에 프로젝트 배포하기]()
+- [EC2에 소스클론]()
+- [배포 스크립트 만들기]()
+- [스프링부트 프로젝트로 RDS 접근하기]()
+- [EC2에서 소셜 로그인 하기(p.311참고)]()
+
 #
 
 ### 에러
@@ -60,7 +66,7 @@ variable amount not initialized in the default constructor private final int amo
 ```
 
 <br/>
-
+~~_`****`_~~
 - 원인
   - gradle -> wrapper -> gradle-wrapper.properties에 가보면 
     gradle 버전이 5.2.1이라서 gradle이 lombok을 제대로 가져오지 못했다. build.gradle 파일의 내용을 보면
@@ -632,3 +638,181 @@ $ sudo yum install mysql
 ```androiddatabinding
 - mysql -u 마스터계정 -p -h host주소(RDS 엔드포인트)
 ```
+
+#
+
+### - EC2 서버에 프로젝트 배포하기
+#### - EC2에 소스 클론
+```
+# EC2에 git 설치
+$ sudo yum install git
+
+# git 버젼 확인
+$ git --version
+
+# git clone할 디렉토리 생성
+mkdir ~/app && mkdir ~/app/step1
+
+# 디렉토리로 이동
+$ cd ~/app/step1
+
+# git clone하기
+$ git clone 주소
+
+# 테스트
+$ ./gradlew test
+```
+
+<br/>
+
+- 테스트 시 -bash: ./gralew: Permission denied 에러
+```androiddatabinding
+$ chmod +x ./gradlew
+```
+
+<br/>
+
+#### - 배포 스크립트 만들기
+- vim ~app/git/deploy.sh 생성
+```shell script
+#!/bin/bash
+
+# 1 : 변수
+REPOSITORY=/home/ec2-user/app/step1
+PROJECT_NAME=springboot2-webservice
+
+#2 $로 변수 사용
+cd $REPOSITORY/$PROJECT_NAME
+
+#3 디렉토리 이동 후 master 브랜치 최신 소스 받기
+echo "> Git Pull"
+git pull
+
+#4 프로젝트 내부의 gradlew로 빌드 시작
+echo "> 프로젝트 Build 시작"
+./gradlew build
+
+#5 디렉토리 이동
+echo "> step1 디렉토리로 이동"
+cd $REPOSITORY
+
+#6 빌드 결과물인 .jar 파일을 복사해 jar 파일을 모아둔 곳으로 복사
+echo "> Build 파일 복사"
+cp $REPOSITORY/$PROJECT_NAME/build/libs/*.jar $REPOSITORY
+
+#7 
+echo "> 현재 구동중인 애플리케이션 pid 확인"
+CURRENT_PID=$(pgrep -f ${PROJECT_NAME}*.jar)
+
+#8 현재 구동 중인 프로세스가 있는지 없는지 판단해서 기능 수행
+#  프로세스 id를 보고 실행 중인 프로세스가 있으면 해당 프로세스를 종료함
+echo "> 현재 구동 중인 애플리케이션 pid: $CURRENT_PID"
+if [ -z "$CURRENT_PID" ]; then
+   echo "> 현재 구동 중인 애플리케이션이 없으므로 종료하지 않습니다."
+else
+   echo "> kill -15 $CURRENT_PID"
+   kill -15 $CURRENT_PID
+   sleep 5
+fi
+
+#9 새로 실행할 jar 파일명을 찾음
+#  여러 jar 파일이 생기기 때문에 tail -n으로 가장 최신 jar파일을 변수에 저장
+echo "> 새 애플리케이션 배포"
+JAR_NAME=$(ls -tr $REPOSITORY/ | grep .jar | tail -n 1)
+
+#10 찾은 jar 파일명으로 해당 jar 파일을 nohup으로 실행
+#   스프링부트의 장점으로 외장 톰캣 설치 필요없음 즉, 바로 jar 파일로 (내장톰캣을 이용한) WAS 실행 가능
+#   일반적으로 자바 실행 시 java -jar로 실행하지만 사용자가 터미널 접속을 끊으면 애플리케이션도 같이 종료됨.
+#   그래서 터미널을 종료해도 애플리케이션이 구동될 수 있도록 nohup을 사용
+echo "> JAR Name: $JAR_NAME"
+nohup java -jar $REPOSITORY/$JAR_NAME 2>&1 &
+```
+
+<br/>
+
+- 실행권한 추가
+```shell script
+$ chmod +x ./deploy.sh
+```
+
+<br/>
+
+- 스크립트 실행
+```shell script
+$ ./deploy.sh
+```
+
+<br/>
+
+- 실행되는 애플리케이션의 모든 로그 확인
+```shell script
+$ vim nohup.out
+```
+
+<br/>
+
+- 외부 Security 파일 등록하기
+  - 위의 상태로 빌드하면 ClientRegistrationRepository에러가 뜨는데 이유는 clientId, clientSecret이 필요한데 없어서 이다.
+    로컬에서는 application-oauth.properties 파일이 있어 가능했지만, git에는 ignore시켰기 때문에 문제가 발생하는 것 이다.
+    ```shell script
+    vim /home/ec2-user/app/application-oauth.properties 파일을 만들고 로컬의 내용을 복사한다.
+    
+    파일을 불러오기 위해 deploy.sh 파일을 수정한다.
+    ...
+    nohup java -jar \ 
+            -Dspring.config.location=classpath:/application.properties,/home/ec2-user/app/application-oauth.properties \
+            $REPOSITORY/$JAR_NAME 2>&1 &
+    ```
+    주의 사항(./deploy.sh 시 Error:Unable to access jarfile)
+    - nohup java -jar \ 부분에서 "\"이 표시는 다음 줄을 한줄로 인식하겠다는 의미인데   
+      nohup jar \ -Dspring.config ....... 이렇게 사용하면 제대로 인식하지 못한다.
+    
+    <br/>
+    
+    - Write error in swap file에러
+      - vim으로 파일을 생성하거나 수정하려 할 때 가끔 이와 같은 에러가 발생한다.  
+        원인은 리눅스 하드의 용량이 꽉 차서 그렇다.
+        
+      - 해결방법 
+      ```shell script
+      해당 명령어로 용량 확인
+      $ df
+      
+      필요없는 파일을 제거
+      $ rm ........
+      ```
+<br/>
+
+####- 스프립부트 프로젝트로 RDS 접근하기(p.306참고)
+- deploy.sh 수정
+```shell script
+nohup java -jar \
+        -Dspring.config.location=classpath:/application.properties,/home/ec2-user/app/application-oauth.properties,/home/ec2-user/app/application-real-db.properties \
+# applicatioin-real.properties 활성화
+# application-real.properties의 spring.profiles.include=oauth,real-db 옵션으로 real-db도 활성화
+        -Dspring.profiles.active=real \
+        $REPOSITORY/$JAR_NAME 2>&1 &
+```
+- application-real-db.properties는 서버에만 따로 생성한다.
+```shell script
+# JPA로 테이블이 자동생성되는 옵션을 생성하지않음으로 지정
+# RDS에는 실제 운영으로 사용될 테이블이니 절대 스프링부트에서 새로 만들지 않도록 해야함. 
+# 이 옵션을 하지 않으면 자칫 테이블이 모두 새로 생성될 수도 있음
+spring.jpa.hibernate.ddl-auto=none
+# //rds주소:포트/database이름
+spring.datasource.url=jdbc:mariadb://rds주소:포트/database이름
+spring.datasource.username=db 계정
+spring.datasource.password=db 계정 비밀번호
+spring.datasource.driver-class-name=org.mariadb.jdbc.Driver
+```
+
+<br/>
+
+#### EC2에서 소셜 로그인 하기(p.311참고)
+- 구글은 여러개 등록이 가능하여 로컬(개발), 실서버에서 모두 사용 가능하지만  
+  네이버는 한개만 지원된다. 즉, 실서버를 등록하면 로컬에서는 안된다.
+  
+#
+
+### Travis CI 배포 자동화(코드가 PUSH되면 자동 배포하기)
+
