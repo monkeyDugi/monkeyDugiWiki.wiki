@@ -53,6 +53,7 @@
 ### -[EC2 서버에 프로젝트 배포하기](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--ec2-%EC%84%9C%EB%B2%84%EC%97%90-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%B0%B0%ED%8F%AC%ED%95%98%EA%B8%B0)
 - [EC2에 소스클론](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--ec2%EC%97%90-%EC%86%8C%EC%8A%A4-%ED%81%B4%EB%A1%A0)
 - [배포 스크립트 만들기](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%EB%B0%B0%ED%8F%AC-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8-%EB%A7%8C%EB%93%A4%EA%B8%B0)
+  - [properties 파일]()
 - [스프링부트 프로젝트로 RDS 접근하기](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%EC%8A%A4%ED%94%84%EB%A6%BD%EB%B6%80%ED%8A%B8-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EB%A1%9C-rds-%EC%A0%91%EA%B7%BC%ED%95%98%EA%B8%B0p306%EC%B0%B8%EA%B3%A0)
 - [EC2에서 소셜 로그인 하기](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--ec2%EC%97%90%EC%84%9C-%EC%86%8C%EC%85%9C-%EB%A1%9C%EA%B7%B8%EC%9D%B8-%ED%95%98%EA%B8%B0p311%EC%B0%B8%EA%B3%A0)
 
@@ -781,6 +782,16 @@ $ vim nohup.out
       필요없는 파일을 제거
       $ rm ........
       ```
+  <br/>
+  
+   ##### - properties 파일에 관하여
+    - 밑의 글 까지 포함한다면 총 3개의 properties 파일이 존재한다.  
+      1. application.properties : 로컬 용으로 사용하는 것(h2 DB 사용)
+      2. application-oauth.properties : 로컬, 서버에서 사용하는 소셜 로그인 설정   
+      3. application-real.properties : 서버에서만 사용하는 것, applicatioin.properties와 다르게 서버에 있는 application-real-db까지 include한다.
+      4. 의문 서버에서는 어차피 application.properties 파일을 안쓰는데 왜 서버의 deploy.sh에 설정을 할까?
+         테스트 결과 설정 안해도 서버에서 정상동작 한다. test도 잘 돌아감.
+      
 <br/>
 
 #### - 스프립부트 프로젝트로 RDS 접근하기(p.306참고)
