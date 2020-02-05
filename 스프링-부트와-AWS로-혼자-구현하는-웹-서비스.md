@@ -791,6 +791,7 @@ $ vim nohup.out
       3. application-real.properties : 서버에서만 사용하는 것, applicatioin.properties와 다르게 서버에 있는 application-real-db까지 include한다.
       4. 의문 서버에서는 어차피 application.properties 파일을 안쓰는데 왜 서버의 deploy.sh에 설정을 할까?
          테스트 결과 설정 안해도 서버에서 정상동작 한다. test도 잘 돌아감.
+         -> 나중에 어떤 설정들이 운영에서만 필요할지 알 수 없기 때문에(보안키, 암호화 키 등) 운영용으로 따로 별도로 관리 하는걸 추천.
       
 <br/>
 
@@ -825,5 +826,115 @@ spring.datasource.driver-class-name=org.mariadb.jdbc.Driver
   
 #
 
-### Travis CI 배포 자동화(코드가 PUSH되면 자동 배포하기)
+### 코드가 푸시되면 자등으로 배포하기
+#### Travis CI 배포 자동화(p.322 참고)
+[Travis 설정 링크](travis-ci.org)
+- CI와 CD란 ?
+  - CI(Continuous Integration - 지속정 통합)란 : push가 되면 자동으로 테스트와 빌드가 수행되는 **안정적인 배포 파일을 만드는 과정**
+    - 더 이상 개발자가 merge를 직접할 필요가 없다. 푸시가 되면 자동으로 merge, 테스트 코드와 빌드가 수행되어 해당 소스가 완전한 상태라는 것을 알 수 있다.  
+      그러기 위해서는 필수로 테스트 코드가 작성되어 있어야 한다.
+  - CD(Continuous Deployment - 지속적 배포) : CI의 빌드 결과를 자동으로 운영 서버에 무중단 배포하는 과정
+  - CI와 CD는 거의 한쌍으로 구축한다.
+
+<br/>
+
+- travie는 깃허브 무료 CI 서비스이며, 이와 비슷한 것으로 젠킨스도 있다. 젠킨스는 설치형으로 EC2 인스턴스가 하나 더 필요 함.
+
+<br/>
+
+- Travis CI 웹 사이트에서 설정 완료 후 .yml 파일에 travis 설정
+```yaml
+language: java
+jdk:
+  - openjdk8
+
+# Travis CI를 어느 브랜치가 푸시될 때 수행할지 지정
+# 현재 옵션은 오직 master 브랜치에 push될 때만 수행
+branches:
+  only:
+    - master
+
+# Travis CI 서버의 Home
+# 그레이들을 통해 의존성을 받게 되면 이를 해당 디렉토리에 캐시하여, 같은 의존성은 다음 배포 때 부터 다시 받지 않도록 설정
+cache:
+  directories:
+    - '$HOME/.m2/repository'
+    - '$HOME/.gradle'
+
+# master 브랜치에 푸시되었을 때 수행하는 명령어
+# 여기서는 프로젝트 내부에 둔 gradlew을 통해 clean & build를 수행
+script: "./gradlew clean build"
+
+#CI 실행완료 시 메일로 알람
+# Travis CI 실행 완료 시 자동으로 알림이 가도록 설정
+notifications:
+  email:
+    recipients:
+      - 본인 이메일
+```
+- push 후 Travis CI 에러(./gradlew: Permission denied)
+  - [참고](https://stackoverflow.com/questions/33820638/travis-yml-gradlew-permission-denied)
+  - 권한이 없다는 건데 Travis에서 해당 프로젝트의 ./gradlew에 접근하기 위해서는 따로 설정이 필요하다
+    ```shell script
+    # 권한 변경 후 push를 하면 Travis CI 가 잘 작동한다.
+    $ git update-index --chmod=+x gradlew
+    
+    # 권한을 확인 해보면 gradlew 타입이 tree에서 blob(inary large object)으로 바뀌어 있다.
+    $ git ls-tree HEAD
+    ```
+
+<br/>
+
+#### - Travis CI와 AWS S3 연동하기(p.327참고)
+- S3란
+  - 파일서버로써 정적파일, 배포 파일등을 관리. 예를 들어 이미지 업로드를 구현한다면 S3를 사용한다.
+  - git push하면 jar파일을 받아 저장하여 저장한 파일을 codeDeploy에 전달한다. codeDeploy에는 저장 기능이 없다.
+  - codeDeploy가 빌드, 배포 모두 할 수 있지만(github에서 코드를 가져오는 기능이 있다.), 빌드없이 배포만 할 때,  
+    유연하지 못하기 때문에 빌드는 Travis CI로 배포는 codeDeploy로 분리 하는 것이 좋다.  
+    분리되어 있으면 예전에 빌드 되어진 jar 파일을 그대로 배포 할 수 있지만, codeDeploy가 빌드, 배포를 다 하면
+    매번 빌드를 하기 때문에 유연하지 못하다.
+    
+    - AWS 서비스에 외부 서비스가 접근할 수 없기 때문에 IAM(Identity and Access)를 사용하여 Travis CI가 S3와 codeDeploy에 접근할 수 있도록 해야한다.
+
+<br/>
+
+#### - Travis CI와 AWS S3, CodeDeploy 연동하기(p.341참고)
+- 배포 대상인 EC2가 AWS의 배포 시스템인 CodeDeploy와 연동 되게 IAM 역할을 생성해야 함.
+
+<br/>
+
+#### - IAM의 역할과 사용자
+- 역할 : AWS 서비스에만 할당할 수 있는 권한으로 EC2, CodeDeploy 등
+- 사용자 : AWS 서비스 외에 사용할 수 있는 권한으로 로컬PC, IDC서버 등
+
+<br/>
+
+#### - CodeDeploy 에이전트 설치
+- codeDeploy란 : S3에 있는 것을 배포파일을 배포.  
+
+- EC2에서 설치를 위해 명령어 입력
+  ```shell script
+  $ aws s3 cp s3://aws-codedeploy-ap-northeast-2/latest/install . --regino ap-northeast-2
+  
+  # 다운로드 완료 시 아래 메세지 나옴
+  download: s3://aws-codedeploy-ap-northeas-2/latest/install to ./install
+  
+  # install 파일에 실행권한 추가
+  $ chmod +x ./install
+  
+  # install 파일로 설치 시작
+  $ sudo ./install auto
+  
+  # 설치 완료 후 Agent 정상 실행 확인
+  $ sudo service codedeploy-agent status
+  
+  # 정상 시 아래 메세지 출력
+  THE AWS CodeDeploy agent is running as PID xxxx 
+  ```
+
+  - IAM에 codedeploy 역할 등록(p.347참고)
+  - 나머지는 책 참고
+  - 전체적인 배포 순서
+    - githup push -> travis CI 빌드 후 S3에 zip 파일 전송 -> zip파일은 EC2서버 step2/zip에 복사(CodeDeploy)되어 압축풀기
+<br/>
 
