@@ -232,6 +232,9 @@ spring.h2.console.enabled=true
 
 ### - TestRestTemplate란
 - @WebMvcTest의 경우 JPA기능이 작동하지 않기 때문에 사용하며, 스프링3.x부터 지원
+- 실제로 컨테이너를 띄운다.
+- 즉, @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)  
+  테스트 시 실제 톰캣을 띄울 때 사용이 된다.
 ```
 TestRestTemplate(org.springframework.boot.test.web.client.TestRestTemplate)
 ```
@@ -942,5 +945,175 @@ notifications:
   - 나머지는 책 참고
   - 전체적인 배포 순서
     - githup push -> travis CI 빌드 후 S3에 zip 파일 전송 -> zip파일은 EC2서버 step2/zip에 복사(CodeDeploy)되어 압축풀기
+        
 <br/>
 
+#### - codedeploy 에러
+- s3까지는 업로드가 되는데 배포가 안된다.  이유는 s3에서 codedeploy로 ec에 가져와야하는데 s3의 rigion은 서울, codedeploy의 region은   
+  오하이오여서 가져오지 못했다.
+![73754287-871a9c00-47a7-11ea-9203-090d7eb22255](https://user-images.githubusercontent.com/53487385/74035308-63509380-49fd-11ea-9387-a7fb63740af6.png)
+
+<br/>
+
+- 위와 비슷한 에러인데 실수로 s3 리전까지 오하이오로 바꿔 버리는 바람에 발생한 에러로 s3에 업로드를 못했다.
+![73754287-871a9c00-47a7-11ea-9203-090d7eb22255](https://user-images.githubusercontent.com/53487385/74035308-63509380-49fd-11ea-9387-a7fb63740af6.png)
+
+<br/>
+
+- codedeploy에서 배포 정보를 보면 아래와 같은 에러가 발생하여 배포를 실패했다.  
+  첫 번째 사진은 aws 콘솔에서 확인한 에러, 두 번째 사진은 Travis CI에서 확인한 에러로그이다.  
+  Travis CI의 로그는 에러의 이유는 안나와서 당황...
+![에러1](https://user-images.githubusercontent.com/53487385/74076528-cec94e00-4a5b-11ea-9368-10051ffca895.PNG)
+![에러1-1](https://user-images.githubusercontent.com/53487385/74076541-e30d4b00-4a5b-11ea-9642-918cc1f8e0d1.PNG)  
+  - 원인 : ec2 서버에 codedeploy 에이전트 설치 시 리젼을 서울로 했는데 콘솔의 codedeploy에서는 오하이오로 하여 발생  
+           그래서 ec2 서버의 에이전트 리젼을 오하이오로 변경하여 주어 성공!!!
+           ```
+           us-east-2 : 지역을 이걸로(오하이오)로 했어야 하는데 서울로 한 것!!
+           $ aws s3 cp s3://aws-codedeploy-us-east-2/latest/install . --region us-east-2
+           ```
+<br/>
+
+#### - codedeploy 로그 확인하기
+```shell script
+$ cd /opt/codedeploy-agent/deployment-root
+$ ll
+
+# codedeploy ID
+# 배포한 단위별로 배포 파일이 있음
+# 즉, 배포 파일이 정상적으로 배포 되었는지 확인 가능
+drwxr-xr-x 5 root root 4096 Feb  8 11:38 6ebc7274-2b0f-431d-a93f-7d46601a955c
+
+drwxr-xr-x 2 root root 4096 Feb  8 11:38 deployment-instructions
+
+# /codedeploy-agent-deployments.log 파일에 로그가 남는다.
+# codedeploy로 이루어지는 배포 내용 중 표준 입/출력 내용은 모두 여기에 담김
+# deploy.sh에 작성한 echo 내용도 표기 됨
+drwxr-xr-x 2 root root 4096 Feb  8 11:24 deployment-logs
+
+drwxr-xr-x 2 root root 4096 Feb  8 11:38 ongoing-deployment
+````
+
+### 무중단 배포하기(p.369 참고)
+#### - 무중단 배포란
+- 이전 까지는 Travis CI, CodeDeploy, S3를 이용하여 배포 자동화 환경을 구축했지만  
+  배포시 마다 기존 Jar를 종료하고 새로운 Jar를 실행 시키기 때문에 서비스가 종료된다.  
+  24시간 중단되면 안되는 서비스에서는 중지 되면 안된다.  
+  ex) 배민, 카카오, 네이버, 구글 등등
+  
+- 지금도 자동화를 하지 않는 곳은 굉장히 많은 것 같다. 현재 내가 있는 프로젝트도 그렇고, 배포팀이 따로 있고, 
+  사용자가 많으면 매주 목요일, 화요일 등 배포일을 정해서 진행한다.  
+  또한, 사용자가 적은 새벽시간에 배포를 하는 곳도 있다. 그러다가 배포한 소스 때문에 문제가 발생하면???  
+  새벽에 대응을 해야한다. 해결이 잘 안될 시 긴급점검이 들어가는 것이고, 이 긴급공지는 서비스 정지를 이야기 한다.
+  
+<br/>
+
+#### - 엔진엑스를 이용하여 무중단 배포
+- 엔진엑스란(가장 저렴하여 사용하기 쉬워서 사용)
+  - 오픈소스이고 웹 서버, 리버스 프록시 등의 기능이 있다. 여기서는 리버스 프록시를 사용하여 진행함.  
+    리버스 프록시란 엔진엑스가 **외부의 요청을 받아 백엔드 서버로 요청을 전달** 하는 행위를 말함.  
+    즉, 리버스 프록시 서버가 요청을 전달하고, 요청에 대한 처리는 애플리케이션 서버(백엔드)에서 처리
+   
+  - AWS와 같이 클라우드 인프라가 추구되어 있지 않아도 사용되는 범용적 방법이므로 개인서버, 사내서버에서도  
+    동일한 방식으로 구축 가능. 
+
+  - 구조(p.371 참고)
+    - 하나의 EC2 또는 리눅스 서버에 **엔진엑스 1대**와 **스프링부트 Jar를 2대**를 사용
+      - 엔진엑스는 80(http), 443(https) 포트 할당
+      - **스프링부트(Jar)1**은 8081 포트로 실행
+      - **스프링부트(Jar)2**는 8082 포트로 실행
+      - 엔진엑스 무중단 배포를 3개의 구조로 나누어 보면 아래와 같다
+        - 엔진엑스 무중단 배포 1(1.0버전이라고 가정)
+          1. 사용자는 서비스 주소로 접속(80혹은 443포트)
+          2. 엔진엑스는 사용자의 요청을 받아 현재 연결된 스프링 부트로 요청 전달
+             - **스프링 부트1** 즉, 8081 포트로 요청을 전달한다고 가정
+          3. **스프링 부트2**는 엔진엑스와 연결된 상태가 아니니 요청받지 못함
+
+        - 엔진엑스 무중단 배포2
+          - 1.1 버전으로 신규 배포가 필요하면, 엔진엑스와 연결되지 않는 **스프링 부트2(8082포트)**로 배포
+          1. 배포하는 동안에도 서비스는 중단되지 않음. 엔진엑스는 현재 **스프링 부트1**을 바라보고 있기 때문
+          2. 배포가 끝나고 정상적으로 스프링 부트2가 구동 중인지 확인
+          3. **스프링 부트2**가 정상 구동 중이면 nginx reload 명령어를 통해 8081 대신에 8082 포트를  
+             바라보도록 함
+          4. nginx reload는 0.1sec 이내에 완료 됨.
+          
+        - 엔진엑스 무중단 배포3
+          - 이후 1.2 버전 신규 배포가 필요하면, 이번에는 **스프링 부트1**로 배포
+          1. 현재는 엔진엑스와 연결된 것이 **스프링이 부트2**이다.
+          2. **스프링 부트1**의 배포가 끝났다면 엔진엑스가 **스프링 부트1**을 바라보도록 변경하고  
+             nginx reload를 실행
+          3. 이후 요청부터는 엔진엑스가 **스프링 부트1**로 요청을 전달함 
+
+<br/>
+
+  - EC2에 엔진엑스 설치
+    ```shell script
+    # 엔진엑스 설치
+    $ sudo yum install nginx
+    
+    # 엔진엑스 실행
+    $ sudo service nginx start
+    Starting nginx: [ OK ] # 실행 성공 시 메시지
+    ```
+    
+  - 엔진엑스와 스프링 부트 연동
+    - 80포트로 애플리케이션에 접속하면 nginx 페이지가 나오는데 엔진엑스가 현재 실행 중인 스프링부트  
+      프로젝트를 바라보도록 설정파일 수정하기
+      ```shell script
+      sudo vim /etc/nginx/nginx.conf
+      ```
+      ![엔진엑스 설정파일](https://user-images.githubusercontent.com/53487385/74082561-939c3e80-4a9e-11ea-8498-0ecc5385932c.PNG)
+      빨간 색 네모 박스를 추가
+      ```shell script
+      proxy_pass http://localhost:8080; # 엔진엑스로 요청이 오면 http://localhost:8080로 전달
+      
+      # 실제 요청 데이터를 header의 각 항목에 할당
+      # 예) proxy_set_header X-Real-IP $remote_addr 
+           -> Request Header의 X-Real-IP에 요청자의 IP를 저장
+      proxy_set_header X-Real-IP $remote_addr;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header Host $http_host;
+      ```
+     <br/>
+        
+    - 설정 완료 후 엔진엑스 재시작
+      ```shell script
+      sudo service nginx restart
+      ``` 
+    
+    <br/>
+    
+    - 엔진엑스 재설정
+      ```shell script
+       # 엔진엑스 설정이 모여 있는 파일에 
+       $ sudo vim /etc/nginx/conf.d/service-url.inc
+       # 아래 내용 추가하고
+       set $service_url http://127.0.0.1:8080;
+       
+       # 여기서 아래 내용 수정
+       $ sudo vim /etc/nginx/nginx.conf
+       location / {
+               proxy_pass $service_url; # 바로 위에서 한 엔진엑스와 스프링부트 연동에서는 하드코딩 이었음        
+       ```
+     
+    <br/>
+    
+    - Jar 파일 버전 자동 변경하기
+    ```shell script
+    # build.gradle에 이렇게 작성(gradle은 Groovy 문법임)
+    version '1.0.1-SNAPSHOT-'+new Date().format("yyyyMMddHHmms")
+    ```
+    
+    <br/>
+    
+    - 배포 완료 후 로그 확인하기
+    ```shell script
+    # CodeDeploy 로그
+    $ tail -f /opt/codedeploy-agent/deployment-root/deployment-logs/codedeploy-agent-deployments.log
+    
+    # 스프링부트 로그
+    $ vim ~/app/step3/nohup.out
+    
+    # 실제 배포 진행 중인 상황 확인하기
+    # real1과 real2가 실행 중인 것을 확인할 수 있고, 서비스는 전혀 중단이 없는 것을 브라우저에서 확인 해보자
+    $ ps -ef | grep java
+    ```  
