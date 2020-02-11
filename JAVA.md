@@ -9,3 +9,226 @@
 
 - 인터페이스
   - 반드시 추상메서드를 가지며, 일반 메서드와 필드를 가질 수 없다. 즉, **로직이 존재할 수 없다**.
+
+#
+
+### 람다식
+- 람다식 기본 문법
+```java
+  /**
+ * 람다 표현식(인터페이스 기본) : 람다 표현식으로 구현이 가능한 인터페이스는 추상 메서드가 1개 뿐인 인터페이스
+ */
+
+interface Lambda {
+    void move(String str);
+}
+
+// class Car implements Lambda {
+//    @Override
+//    public void move(String str) {
+//        System.out.println();
+//    }
+// }
+
+class LambdaTest {
+    public static void main(String[] args) {
+// 1. Car 클래스(구현체)가 필요없기 때문에 익명 클래스임
+        // 다른 클래스에서 재사용 할 필요가 없을 때 사용
+// 1-1 일반
+        Lambda lambda1 = new Lambda(){
+            @Override
+            public void move(String str) {
+                System.out.println(str);
+            }
+        };      
+
+        lambda1.move("익명객체 :  재사용할 필요가 없을 때 일반");
+
+// 1-2 람다식
+        Lambda lambda2 = (str) -> {
+            System.out.println(str);
+        };
+        
+        lambda2.move("익명객체 : 재사용할 필요가 없을 때 람다식1");
+
+// 1-3 람다식 인자가 하나면 "()" 필요없음, 실행구문이 한 줄이면 "{}" 필요없음
+        Lambda lambda3 = str -> System.out.println(str);
+
+        lambda3.move("익명객체 : 재사용할 필요가 없을 때 람다식2");
+
+}
+```
+
+<br/>
+
+- @FunctionalInterface(함수형 인터페이스)
+```java
+/**
+ * 람다 표현식(인터페이스 기본) : 람다 표현식으로 구현이 가능한 인터페이스는 추상 메서드가 1개 뿐인 인터페이스
+ * @FunctionalInterface(함수형 인터페이스)
+ * - 구현해야 될 추상 메서드가 오직 1개인 인터페이스를 구현한 것, 2개 이상이면 에러
+ * - 람다 표현식을 사용하는 것을 모르고 다른 사람이 인터페이스의 추상 메서드를 추가하면 안되기 때문에 그것을 방지하기 위함
+ * - 함수형 인터페이스에는 Consumer<T> 등이 있는데 오직 람다식 사용만을 위해 만들어진 클래스
+ */
+
+@FunctionalInterface // 오직 1개의 추상메서드만 가질 수 있음.
+interface Lambda {
+    void move(String str);
+    // void move1(); // 두 번째 추상 메서드니까 에러
+}
+
+class LambdaTest {
+    public static void main(String[] args) {
+// 1. 익명객체 사용 시 상태가 존재 할 수 있다.
+        Lambda lambda1 = new Lambda(){
+            private int a = 1;
+            @Override
+            public void move(String str) {
+                System.out.println(str + a);
+            }
+        };      
+
+        lambda1.move("익명객체로 필드값 사용가능");
+
+// 2. 바로 메서드를 구현하기 때문에 상태를 가질 수 없다.
+        Lambda lambda2 = (str) -> {
+            // private int a = 1; // 에러
+
+            System.out.println(str);
+        };
+    }
+}
+```
+
+#
+
+### 스트림
+- 스트림 기본 문법
+```java
+/**
+ * Collection, Array 등 저장요소를 하나 씩 참조하며 함수형 인터페이스(람다식)를 적용하며 반복적으로 처리
+ */
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Stream;
+
+@FunctionalInterface // 오직 1개의 추상메서드만 가질 수 있음.
+interface Lambda {
+    void move(String str);
+    // void move1(); // 두 번째 추상 메서드니까 에러
+}
+
+class StreamTest {
+    public static void main(String[] args) {
+        List<String> names = Arrays.asList("duk", "drill", "fire", "yellow");
+        // 1. 기존방식
+        long count = 0;
+
+        for(String name : names) {
+            if(name.contains("d")) {
+                count++;
+            }
+        }
+
+        System.out.println("기존 : " + count);
+
+        // 2. 스트림 방식 : 가독성 향상
+        count = 0;
+        // count = names.stream().filter(x -> x.contains(x)).count();
+        count = names.stream().filter(x -> x.contains("d")).count();
+
+        System.out.println("스트림 : " + count);
+
+        // 3. 스트림 직접 생성
+        count = 0;
+        Stream<String> list = Stream.of("duk", "drill", "fire", "yellow");
+        count = list.filter(x -> x.contains("l")).count();
+
+        System.out.println("스트림 직접 생성 : " + count);
+    }
+}
+```
+
+<br/>
+
+- 연산자
+```java
+/**
+ * Collection, Array 등 저장요소를 하나 씩 참조하며 함수형 인터페이스(람다식)를 적용하며 반복적으로 처리
+ * - 사용법 : Collection같은객체집합.스트림생성().중개연산().최종연산();
+ * - .으로 계속 연계하는 것을 파이프라인 이라고 함.
+ */
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Stream;
+
+class StreamTest {
+    public static void main(String[] args) {
+        // 중개연산자 : Filter
+        List<String> names = Arrays.asList("duk", "drill", "fire", "yellow");
+        Stream<String> st = names.stream().filter(x -> x.contains("l")); // 해당 스트림 반환
+        // names.stream().filter(x -> x.contains("l")).forEach(x -> System.out.println(x));
+
+        // map : 스트림의 각 요소 연산
+        List<String> names1 = Arrays.asList("duk", "drill", "fire", "yellow");
+        names1.stream().map((x) -> { return x.concat("s"); }).forEach(x -> System.out.println(x));
+
+        // 최종연산자
+        long sum = Arrays.stream(new int[] {1, 2, 3, 4, 5, 6, 7, 8, 9, 10})
+                        .filter(x -> x < 10)
+                        .sum();
+        
+        System.out.println(sum);
+    }
+}
+```
+
+<br/>
+
+- Collection vs Stream
+```java
+
+/**
+ * Collection, Array 등 저장요소를 하나 씩 참조하며 함수형 인터페이스(람다식)를 적용하며 반복적으로 처리
+ * Collection vs Stream
+ * 
+ * Collection
+ * - 자료구조의 구현체로 데이터를 넣고, 빼고 하는 것. 직접 연산을 해주어야 함.
+ * 
+ * Stream
+ * - 자료구조를 다루는 역할로 데이터를 넣고, 빼고 하는 것이 불가능, 연산을 지원함.
+ */
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+class StreamTest {
+    public static void main(String[] args) {
+        // Collection
+        List<Integer> nums = Arrays.asList(1, 2, 3, 4, 5);
+        List<Integer> resultNum = new ArrayList<>();
+
+        for(int num : nums) {
+            if(num % 2 == 0) {
+                resultNum.add(num);
+            }
+        }
+
+        System.out.println("Collectioin : " + resultNum);
+
+        // Stream
+        // interate : 초기값과 해당 값을 다루는 람다를 이용해서 스트림에 들어갈 요소를 만듬
+        List<Integer> list = Stream.iterate(1, n -> n + 1)
+                                    .limit(5) // [1, 2, 3, 4, 5]
+                                    .filter(x -> x % 2 == 0)
+                                    .collect(Collectors.toList());
+
+        System.out.println("Stream : " + list);
+    }
+}
+```
