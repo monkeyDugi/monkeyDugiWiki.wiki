@@ -2,7 +2,7 @@
 ### - [람다식](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/JAVA#%EC%8A%A4%ED%8A%B8%EB%A6%BC)
 ### - [스트림](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/JAVA#%EC%8A%A4%ED%8A%B8%EB%A6%BC)
 ### - [Optional](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/JAVA#--optional-1)
-- [findFirst()와 orElse()](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/JAVA#--findfirst%EC%99%80-orelse-1)
+- [findFirst()와 orElse()](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/JAVA#--findfirst%EC%99%80-orelse)
 #
 ### 인터페이스와 추상클래스의 차이
 - 추상클래스 
