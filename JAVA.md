@@ -1,6 +1,8 @@
 ### - [인터페이스와 추상클래스의 차이](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/JAVA#%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%EC%99%80-%EC%B6%94%EC%83%81%ED%81%B4%EB%9E%98%EC%8A%A4%EC%9D%98-%EC%B0%A8%EC%9D%B4)
 ### - [람다식](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/JAVA#%EC%8A%A4%ED%8A%B8%EB%A6%BC)
 ### - [스트림](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/JAVA#%EC%8A%A4%ED%8A%B8%EB%A6%BC)
+### - [Optional]()
+#### - [findFirst()와 orElse()]()
 #
 ### 인터페이스와 추상클래스의 차이
 - 추상클래스 
@@ -231,6 +233,31 @@ class StreamTest {
                                     .collect(Collectors.toList());
 
         System.out.println("Stream : " + list);
+    }
+}
+```
+
+#
+
+### - Optional
+#### - findFirst()와 orElse()
+```java
+import java.util.Arrays;
+import java.util.List;
+
+class LambdaTest {
+    public static void main(String[] args) {
+        List<String> singers = Arrays.asList("김범수", "박효신", "김연우");
+
+        // filter값이 있으면 가장 첫 번빼 값을 가져와서 리턴
+        // 값이 없으면 orElse 리턴
+        String result = singers.stream()                    // Stream<T>
+                            // .filter(x -> x.contains("김"))  // Stream<T> // "김범수" 출력
+                            .filter(x -> x.contains("ss"))  // Stream<T>   // "없음" 출력
+                            .findFirst()                    // Optional<T>
+                            .orElse("없음");                // Optional<T>
+
+        System.out.println(result);
     }
 }
 ```
