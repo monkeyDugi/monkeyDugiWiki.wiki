@@ -73,7 +73,6 @@
 ### - [기타](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%EA%B8%B0%ED%83%80-1)
 - [무중단 배포 및 배포 자동화에서 의문](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%EB%AC%B4%EC%A4%91%EB%8B%A8-%EB%B0%B0%ED%8F%AC-%EB%B0%8F-%EB%B0%B0%ED%8F%AC-%EC%9E%90%EB%8F%99%ED%99%94%EC%97%90%EC%84%9C-%EC%9D%98%EB%AC%B8)
 
-
 #
 
 ### 에러
@@ -1149,3 +1148,17 @@ drwxr-xr-x 2 root root 4096 Feb  8 11:38 ongoing-deployment
 
 - 자동 머지는 어느 코드에서 되는 건가?  
   - PR이 승인되면 Merge가 되도록 Github을 구성해서 자동화 함.
+
+<br/>
+
+- 해당 URL의 역할(순서대로 1번, 2번, 3번이라고 칭하겠음)    
+  ![llll](https://user-images.githubusercontent.com/53487385/74737117-84d03b80-5297-11ea-85df-de026bd147a3.PNG)  
+  1. 로컬에서 사용  
+  2. 
+  3.
+
+<br/>
+
+- Nginx 입장에서의 localhost  
+  - Nginx 입장에서의 localhost는 개인PC가 아니라 ec2 서버를 말함
+
