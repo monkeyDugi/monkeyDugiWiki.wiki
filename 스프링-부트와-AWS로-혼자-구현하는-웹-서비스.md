@@ -70,6 +70,10 @@
 - [무중단 배포란](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%EB%AC%B4%EC%A4%91%EB%8B%A8-%EB%B0%B0%ED%8F%AC%EB%9E%80)]
 - [엔진엑스를 이용하여 무중단 배포](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-AWS%EB%A1%9C-%ED%98%BC%EC%9E%90-%EA%B5%AC%ED%98%84%ED%95%98%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4#--%EC%97%94%EC%A7%84%EC%97%91%EC%8A%A4%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%98%EC%97%AC-%EB%AC%B4%EC%A4%91%EB%8B%A8-%EB%B0%B0%ED%8F%AC)
 
+### - [기타]()
+- [무중단 배포 및 배포 자동화에서 의문]()
+
+
 #
 
 ### 에러
@@ -1126,3 +1130,22 @@ drwxr-xr-x 2 root root 4096 Feb  8 11:38 ongoing-deployment
     # real1과 real2가 실행 중인 것을 확인할 수 있고, 서비스는 전혀 중단이 없는 것을 브라우저에서 확인 해보자
     $ ps -ef | grep java
     ```  
+
+#
+
+### - 기타
+#### - 무중단 배포 및 배포 자동화에서 의문
+- CI에서 테스트 코드 실행은 어디서 되는가?  
+  - **travis.yml의 ./gradlew build**가 테스트와 빌드 파일 생성을 함께 하기 때문에 테스트 코드 실패 시 Travis CI에서 실패가  
+    발하여 Code Deploy가 안됨.
+
+<br/>
+
+- 현업에서 누구나 push를 하면 위험하지 않을까?  
+  - **master 브랜치에 모든 개발자가 권한을 가지지 않도록 구성**하고,  
+   PR를 통해 승인이 떨어지면 자동으로 master 브랜치에 push가 되도록 CI환경을 구축
+
+<br/>
+
+- 자동 머지는 어느 코드에서 되는 건가?  
+  - PR이 승인되면 Merge가 되도록 Github을 구성해서 자동화 함.
