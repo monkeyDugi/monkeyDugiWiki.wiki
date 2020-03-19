@@ -8,8 +8,8 @@
 ### - [스트림](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/JAVA#%EC%8A%A4%ED%8A%B8%EB%A6%BC)
 ### - [Optional](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/JAVA#--optional-1)
 - [findFirst()와 orElse()](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/JAVA#--findfirst%EC%99%80-orelse)
-### - [Enetity에서 Setter]()
-### - [생성자와 Builder 패턴]()
+### - [Enetity에서 Setter](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/JAVA#--enetity%EC%97%90%EC%84%9C-setter-1)
+### - [생성자와 Builder 패턴](https://github.com/monkeyDugi/monkeyDugiWiki/wiki/JAVA#--%EC%83%9D%EC%84%B1%EC%9E%90%EC%99%80-builder-%ED%8C%A8%ED%84%B4-1)
 
 #
 ### 인터페이스와 추상클래스의 차이
