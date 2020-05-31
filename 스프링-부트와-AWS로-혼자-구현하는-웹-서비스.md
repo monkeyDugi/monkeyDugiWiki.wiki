@@ -99,6 +99,40 @@ variable amount not initialized in the default constructor private final int amo
     ```
     $ gradlew wrapper --gradle -version 4.10.2
     ```
+<br/>
+
+#### - Invalid or corrupt jarfile
+- 원인 : ./deploy.sh 파일에서 application.properties, 이후에 /home/app 이렇게 되면 공백이 있으면 안된다.
+
+<br/>
+
+#### - IllegalStateException: endPosTable already set (compileQuerydsl)
+- queryDsl 때문에 위와 같은 에러 발생 시
+  - 원인 : queryDsl의 디렉토리가 남아 있어서 간혹 발생하는 현상
+  - 해결 : build.gradle에 추가
+    ```
+    clean {
+    delete file(querydslSrcDir)
+	} 
+    ```
+
+<br/>
+
+#### - jar 파일 실행 시 cannot execute binary file 에러
+ex)
+```
+nohup java -jar \
+      -Dspring.config.location=classpath:/application.properties,classpath:/application-real.properties,/home/ec2-user/app/monkey-music-service/application-oauth.properties,/home/ec2-user/app/monkey-music-service/application-real-db.properties \
+      -Dspring.profiles.active=real \
+      # nohup 실행 시 CodeDeploy는 무한 대기
+      # 이 이슈 해결을 위해 nohup.out 파일을 표준 입출력용으로 별도로 사용
+      # 이렇게 하지 않으면 nohup.out 파일이 생기지 않고, CodeDeploy 로그에 표준 입출력이 출력 됨
+      # nohup이 끝나기 전까지 CodeDeploy도 끝나지 않으니 꼭 이렇게 해야만 함
+      $JAR_NAME > $REPOSITORY/nohup.out 2>&1 &
+```
+위에 $JAR_NAME > $REPOSITORY/nohup.out 2>&1 & 사이에 주석이 있으면 안되고, -Dspring 이전에는 줄바꿈 하지 말자. 됐다가 안됐다가 함.
+
+
 #
 
 ### setter는 지양한다.
@@ -658,6 +692,23 @@ $ sudo yum install mysql
 ```androiddatabinding
 - mysql -u 마스터계정 -p -h host주소(RDS 엔드포인트)
 ```
+
+<br/>
+
+#### - RDS 테이블 생성 꿀팁(실서버에서)
+- 로컬에서 테스트 후 실 서버는 h2 DB가 아니기 때문에 자동 생성이 안된다. 하지만 테스트 돌린 후 작성된 쿼리 로그를 그대로 사용하면 된다.	
+- db세션 테이블은 schema-mysql.sql의 쿼리를 복사해 생성해준다.
+
+<br/>
+
+#### - RDS 서버 접속 안될 때
+- AWS 콘솔에서 설정도 다 되었고, cli나 툴에서 RDS 접속이 되는데 스프링부트를 빌드시켜 properties파일로 접속하려 할 때 (아래와 같은 에러)
+  인터넷에 많은 자료가 있다. mysql과 mariadb가 같이 있으면 안된다. 문자타입 설정이 제대로 되지 않았다. 등, 하지만 난 모두 멀쩡...
+	Caused by: java.sql.SQLException: Access denied for user 'ec2-user'@'172.31.43.160' (using password: YES)
+	Current charset is UTF-8. If password has been set using other charset, consider using option 'passwordCharacterEncoding'
+
+   -> CREATE USER 'ec2-user'@'172.31.43.160' IDENTIFIED BY 'qhtnddl!1';
+      권한 설정을 해준다
 
 #
 
